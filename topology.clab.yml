@@ -1,0 +1,79 @@
+name: edge-mesh-cnp
+
+topology:
+  defaults:
+    kind: linux
+    image: edge-mesh-poc:latest
+    cap-add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - NET_RAW
+
+  nodes:
+    node1:
+      env:
+        NODE_ID: node1
+        MESH_IP: 10.10.0.1
+        BASE_CPU_LOAD: "45.0"
+        NETEM_DELAY: "10ms"
+        NETEM_JITTER: "3ms"
+        NETEM_LOSS: "2%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node2:
+      env:
+        NODE_ID: node2
+        MESH_IP: 10.10.0.2
+        BASE_CPU_LOAD: "10.0"
+        NETEM_DELAY: "8ms"
+        NETEM_JITTER: "2ms"
+        NETEM_LOSS: "1%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node3:
+      env:
+        NODE_ID: node3
+        MESH_IP: 10.10.0.3
+        BASE_CPU_LOAD: "25.0"
+        NETEM_DELAY: "20ms"
+        NETEM_JITTER: "5ms"
+        NETEM_LOSS: "5%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node4:
+      env:
+        NODE_ID: node4
+        MESH_IP: 10.10.0.4
+        BASE_CPU_LOAD: "40.0"
+        NETEM_DELAY: "12ms"
+        NETEM_JITTER: "4ms"
+        NETEM_LOSS: "3%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node5:
+      env:
+        NODE_ID: node5
+        MESH_IP: 10.10.0.5
+        BASE_CPU_LOAD: "8.0"
+        NETEM_DELAY: "6ms"
+        NETEM_JITTER: "2ms"
+        NETEM_LOSS: "1%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+  links:
+    # Intra-Cluster 1 (node1, node2, node3)
+    - endpoints: ["node1:eth1", "node2:eth1"]
+    - endpoints: ["node2:eth2", "node3:eth1"]
+    - endpoints: ["node1:eth2", "node3:eth2"]
+
+    # Intra-Cluster 2 (node4, node5)
+    - endpoints: ["node4:eth1", "node5:eth1"]
+
+    # Inter-Cluster Bridge Links (torn down during partition simulation)
+    - endpoints: ["node2:eth3", "node4:eth2"]
+    - endpoints: ["node3:eth3", "node5:eth2"]
