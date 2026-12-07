@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from mesh import Mesh, QoSWeights
+from agent.mesh import Mesh, QoSWeights
 
 NODE_ID = os.getenv("NODE_ID", "node1")
 MESH_IP = os.getenv("MESH_IP", "10.10.0.1")
