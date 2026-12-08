@@ -1,9 +1,11 @@
 import asyncio
 import json
+import math
 import re
 import socket
 import subprocess
 import time
+import uuid
 from dataclasses import asdict, dataclass
 from typing import Any, Awaitable, Callable, Dict, Optional
 
@@ -67,16 +69,18 @@ class _MeshProtocol(asyncio.DatagramProtocol):
             msg = json.loads(data.decode("utf-8"))
         except Exception:
             return
+        if not isinstance(msg, dict):
+            return
 
         msg_type = msg.get("type")
         if msg_type == "CFP":
-            asyncio.create_task(self.mesh._handle_cfp(msg))
+            asyncio.create_task(self.mesh._handle_cfp(msg, addr))
         elif msg_type == "PROPOSE":
-            self.mesh._handle_propose(msg)
+            self.mesh._handle_propose(msg, addr)
         elif msg_type == "AWARD":
-            asyncio.create_task(self.mesh._handle_award(msg))
+            asyncio.create_task(self.mesh._handle_award(msg, addr))
         elif msg_type == "RESULT":
-            self.mesh._handle_result(msg)
+            self.mesh._handle_result(msg, addr)
 
 
 class Mesh:
@@ -133,8 +137,13 @@ class Mesh:
         self.last_decay_ts = time.time()
 
         self._protocol: Optional[_MeshProtocol] = None
-        self._pending_auctions: Dict[str, list] = {}
+        self._pending_auctions: Dict[str, Dict[str, dict]] = {}
+        self._auction_tasks: Dict[str, str] = {}
         self._pending_results: Dict[str, asyncio.Future] = {}
+        self._expected_results: Dict[str, tuple[str, str, str]] = {}
+        self._inflight_tasks: set[str] = set()
+        self._task_outcomes: Dict[str, tuple[str, Optional[dict], str]] = {}
+        self._execution_cache: Dict[str, tuple[str, str, asyncio.Future]] = {}
 
     def set_priority(self, priority: str, weights: QoSWeights):
         """
@@ -278,9 +287,19 @@ class Mesh:
         )
         return round(score, 2)
 
-    async def _handle_cfp(self, cfp: dict):
-        task_id = cfp["task_id"]
-        coordinator_ip = cfp["coordinator_ip"]
+    @staticmethod
+    def _task_fingerprint(task: dict) -> str:
+        """Canonical task representation for detecting reuse of an ID with new data."""
+        return json.dumps(task, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+    async def _handle_cfp(self, cfp: dict, addr: tuple[str, int]):
+        task_id = cfp.get("task_id")
+        auction_id = cfp.get("auction_id")
+        coordinator_ip = cfp.get("coordinator_ip")
+        if not all(isinstance(value, str) and value for value in (task_id, auction_id, cfp.get("coordinator_id"), coordinator_ip)):
+            return
+        if addr[0] != coordinator_ip:
+            return
 
         link_qos = await self.measure_link_qos(coordinator_ip)
         if link_qos["packet_loss"] >= 1.0:
@@ -304,46 +323,119 @@ class Mesh:
             extra=extra_metrics,
         )
 
-        proposal = {"type": "PROPOSE", "task_id": task_id, **asdict(metrics)}
+        proposal = {"type": "PROPOSE", "task_id": task_id, "auction_id": auction_id, **asdict(metrics)}
         self._send_udp(proposal, coordinator_ip)
 
-    def _handle_propose(self, proposal: dict):
-        task_id = proposal.get("task_id")
-        if task_id in self._pending_auctions:
-            self._pending_auctions[task_id].append(proposal)
-
-    async def _handle_award(self, award_msg: dict):
-        task_id = award_msg["task_id"]
-        coordinator_ip = award_msg["coordinator_ip"]
-
-        self.active_tasks += 1
-        self.recent_load_bonus = min(65.0, self.recent_load_bonus + 16.0)
-        self.last_decay_ts = time.time()
-
+    def _handle_propose(self, proposal: dict, addr: tuple[str, int]):
+        auction_id = proposal.get("auction_id")
+        if not isinstance(auction_id, str):
+            return
+        auction = self._pending_auctions.get(auction_id)
+        if auction is None or proposal.get("task_id") != self._auction_tasks.get(auction_id):
+            return
+        bidder_id = proposal.get("bidder_id")
+        bidder_ip = proposal.get("bidder_ip")
+        if not isinstance(bidder_id, str) or not bidder_id or not isinstance(bidder_ip, str) or bidder_ip != addr[0]:
+            return
+        if bidder_id == self.node_id and bidder_ip != self.mesh_ip:
+            return
         try:
-            if self.task_handler:
-                exec_output = await self.task_handler(award_msg.get("task", award_msg))
-            else:
-                exec_output = {"status": "COMPLETED"}
-            self.completed_tasks += 1
+            if isinstance(proposal.get("cpu_load"), bool) or isinstance(proposal.get("rtt_ms"), bool) or isinstance(proposal.get("packet_loss"), bool):
+                return
+            cpu_load = float(proposal["cpu_load"])
+            queue_len = proposal["queue_len"]
+            rtt_ms = float(proposal["rtt_ms"])
+            packet_loss = float(proposal["packet_loss"])
+            tq = proposal["tq"]
+        except (KeyError, TypeError, ValueError):
+            return
+        if (
+            not all(math.isfinite(value) for value in (cpu_load, rtt_ms, packet_loss))
+            or not 0 <= cpu_load <= 100
+            or not isinstance(queue_len, int) or isinstance(queue_len, bool) or queue_len < 0
+            or rtt_ms < 0 or not 0 <= packet_loss <= 1
+            or not isinstance(tq, int) or isinstance(tq, bool) or not 0 <= tq <= 255
+        ):
+            return
+        auction[bidder_id] = {
+            **proposal,
+            "cpu_load": cpu_load,
+            "rtt_ms": rtt_ms,
+            "packet_loss": packet_loss,
+        }
 
-            result_msg = {
-                "type": "RESULT",
-                "task_id": task_id,
-                "executed_by": self.node_id,
-                "executor_ip": self.mesh_ip,
-                "coordinator_id": award_msg["coordinator_id"],
-                "output": exec_output,
-            }
-            self._send_udp(result_msg, coordinator_ip)
-        finally:
-            self.active_tasks = max(0, self.active_tasks - 1)
+    async def _handle_award(self, award_msg: dict, addr: tuple[str, int]):
+        task_id = award_msg.get("task_id")
+        auction_id = award_msg.get("auction_id")
+        coordinator_id = award_msg.get("coordinator_id")
+        coordinator_ip = award_msg.get("coordinator_ip")
+        task = award_msg.get("task")
+        if not all(isinstance(value, str) and value for value in (task_id, auction_id, coordinator_id, coordinator_ip)):
+            return
+        if coordinator_ip != addr[0] or not isinstance(task, dict) or task.get("task_id") != task_id:
+            return
+        try:
+            fingerprint = self._task_fingerprint(task)
+        except (TypeError, ValueError):
+            return
 
-    def _handle_result(self, result_msg: dict):
-        task_id = result_msg.get("task_id")
-        fut = self._pending_results.get(task_id)
-        if fut and not fut.done():
-            fut.set_result(result_msg)
+        cached = self._execution_cache.get(task_id)
+        if cached is None:
+            output_fut = asyncio.get_running_loop().create_future()
+            self._execution_cache[task_id] = (coordinator_id, fingerprint, output_fut)
+            self.active_tasks += 1
+            self.recent_load_bonus = min(65.0, self.recent_load_bonus + 16.0)
+            self.last_decay_ts = time.time()
+            try:
+                output = await self.task_handler(task) if self.task_handler else {"status": "COMPLETED"}
+                if not isinstance(output, dict):
+                    raise ValueError("task handler returned a non-object result")
+                json.dumps(output, allow_nan=False)
+                if output.get("status") == "COMPLETED":
+                    self.completed_tasks += 1
+            except asyncio.CancelledError:
+                output_fut.set_result({"status": "FAILED", "error": "execution cancelled"})
+                raise
+            except Exception as exc:
+                output = {"status": "FAILED", "error": str(exc)}
+            finally:
+                self.active_tasks = max(0, self.active_tasks - 1)
+            output_fut.set_result(output)
+        elif cached[0] != coordinator_id or cached[1] != fingerprint:
+            output = {"status": "CONFLICT", "error": "task_id reused with different task or coordinator"}
+        else:
+            output = await asyncio.shield(cached[2])
+
+        result_msg = {
+            "type": "RESULT",
+            "task_id": task_id,
+            "auction_id": auction_id,
+            "executed_by": self.node_id,
+            "executor_ip": self.mesh_ip,
+            "coordinator_id": coordinator_id,
+            "output": output,
+        }
+        self._send_udp(result_msg, coordinator_ip)
+
+    def _handle_result(self, result_msg: dict, addr: tuple[str, int]):
+        auction_id = result_msg.get("auction_id")
+        if not isinstance(auction_id, str):
+            return
+        expected = self._expected_results.get(auction_id)
+        fut = self._pending_results.get(auction_id)
+        if expected is None or fut is None or fut.done():
+            return
+        task_id, bidder_id, bidder_ip = expected
+        if (
+            result_msg.get("task_id") != task_id
+            or result_msg.get("coordinator_id") != self.node_id
+            or result_msg.get("executed_by") != bidder_id
+            or result_msg.get("executor_ip") != bidder_ip
+            or addr[0] != bidder_ip
+            or not isinstance(result_msg.get("output"), dict)
+        ):
+            return
+        fut.set_result(result_msg)
 
     def get_status(self) -> Dict[str, Any]:
         """
@@ -369,90 +461,133 @@ class Mesh:
         @return: Dictionary hasil eksekusi beserta node pemenang dan metrik telemetri.
         """
         t0 = time.time()
-        task_id = str(task.get("task_id", f"task-{int(t0 * 1000)}"))
+        task = dict(task)
+        task_id = task.get("task_id")
+        if task_id is None:
+            task_id = f"task-{uuid.uuid4().hex}"
+            task["task_id"] = task_id
+        if not isinstance(task_id, str) or not task_id:
+            raise ValueError("task_id must be a non-empty string")
+        fingerprint = self._task_fingerprint(task)
+        previous = self._task_outcomes.get(task_id)
+        if previous is not None:
+            if previous[0] != fingerprint:
+                raise ValueError("task_id reused with different task data")
+            if previous[1] is not None:
+                return previous[1]
+            raise RuntimeError(previous[2])
+        if task_id in self._inflight_tasks:
+            raise RuntimeError("task_id is already in progress")
+
         priority = str(task.get("priority", "DEFAULT"))
-
-        self._pending_auctions[task_id] = []
-
-        cfp_msg = {
-            "type": "CFP",
-            "task_id": task_id,
-            "coordinator_id": self.node_id,
-            "coordinator_ip": self.mesh_ip,
-            "priority": priority,
-            "metadata": {k: v for k, v in task.items() if k != "payload"},
-        }
-        self._send_udp(cfp_msg, self.broadcast_ip)
-
-        await asyncio.sleep(self.auction_timeout)
-        proposals = self._pending_auctions.pop(task_id, [])
-
-        unique_bids = {}
-        for p in proposals:
-            bidder = p["bidder_id"]
-            p["qos_score"] = self.calculate_qos_score(p, task)
-            if p["qos_score"] > 0:
-                unique_bids[bidder] = p
-
-        if self.node_id not in unique_bids:
-            self_bid = {
-                "bidder_id": self.node_id,
-                "bidder_ip": self.mesh_ip,
-                "cpu_load": self.get_node_load(),
-                "queue_len": self.active_tasks,
-                "rtt_ms": 2.0,
-                "packet_loss": 0.0,
-                "tq": 255,
-                "extra": {},
+        auction_id = uuid.uuid4().hex
+        self._inflight_tasks.add(task_id)
+        self._pending_auctions[auction_id] = {}
+        self._auction_tasks[auction_id] = task_id
+        award_dispatched = False
+        try:
+            cfp_msg = {
+                "type": "CFP",
+                "task_id": task_id,
+                "auction_id": auction_id,
+                "coordinator_id": self.node_id,
+                "coordinator_ip": self.mesh_ip,
+                "priority": priority,
+                "metadata": {k: v for k, v in task.items() if k != "payload"},
             }
-            self_bid["qos_score"] = self.calculate_qos_score(self_bid, task)
-            unique_bids[self.node_id] = self_bid
+            self._send_udp(cfp_msg, self.broadcast_ip)
+            await asyncio.sleep(self.auction_timeout)
 
-        ranked_bids = sorted(unique_bids.values(), key=lambda x: x["qos_score"], reverse=True)
-        consensus_ms = round((time.time() - t0) * 1000.0, 2)
+            unique_bids = {}
+            for proposal in self._pending_auctions[auction_id].values():
+                proposal["qos_score"] = self.calculate_qos_score(proposal, task)
+                if math.isfinite(proposal["qos_score"]) and proposal["qos_score"] > 0:
+                    unique_bids[proposal["bidder_id"]] = proposal
 
-        loop = asyncio.get_running_loop()
-        for candidate in ranked_bids:
-            result_fut = loop.create_future()
-            self._pending_results[task_id] = result_fut
+            if self.node_id not in unique_bids:
+                self_bid = {
+                    "bidder_id": self.node_id,
+                    "bidder_ip": self.mesh_ip,
+                    "cpu_load": self.get_node_load(),
+                    "queue_len": self.active_tasks,
+                    "rtt_ms": 2.0,
+                    "packet_loss": 0.0,
+                    "tq": 255,
+                    "extra": {},
+                }
+                self_bid["qos_score"] = self.calculate_qos_score(self_bid, task)
+                unique_bids[self.node_id] = self_bid
+
+            ranked_bids = sorted(unique_bids.values(), key=lambda bid: bid["qos_score"], reverse=True)
+            candidate = ranked_bids[0]
+            consensus_ms = round((time.time() - t0) * 1000.0, 2)
+            result_fut = asyncio.get_running_loop().create_future()
+            self._pending_results[auction_id] = result_fut
+            self._expected_results[auction_id] = (task_id, candidate["bidder_id"], candidate["bidder_ip"])
 
             award_msg = {
                 "type": "AWARD",
                 "task_id": task_id,
+                "auction_id": auction_id,
                 "coordinator_id": self.node_id,
                 "coordinator_ip": self.mesh_ip,
                 "qos_score": candidate["qos_score"],
                 "task": task,
             }
-            self._send_udp(award_msg, candidate["bidder_ip"])
+            result_msg = None
+            for attempt in range(2):
+                award_dispatched = True
+                self._send_udp(award_msg, candidate["bidder_ip"])
+                try:
+                    result_msg = await asyncio.wait_for(
+                        asyncio.shield(result_fut), timeout=self.execution_timeout / 2
+                    )
+                    break
+                except asyncio.TimeoutError:
+                    if attempt == 1:
+                        error = "Task outcome unknown after AWARD retries; no second executor was selected"
+                        self._task_outcomes[task_id] = (fingerprint, None, error)
+                        raise RuntimeError(error)
 
-            try:
-                result_msg = await asyncio.wait_for(result_fut, timeout=self.execution_timeout)
-                e2e_ms = round((time.time() - t0) * 1000.0, 2)
-                return {
-                    "task_id": task_id,
-                    "priority": priority,
-                    "coordinator": self.node_id,
-                    "assigned_node": candidate["bidder_id"],
-                    "winning_qos_score": candidate["qos_score"],
-                    "consensus_ms": consensus_ms,
-                    "e2e_latency_ms": e2e_ms,
-                    "reachable_bidders": [b["bidder_id"] for b in ranked_bids],
-                    "bids_detail": [
-                        {
-                            "node": b["bidder_id"],
-                            "qos_score": b["qos_score"],
-                            "rtt_ms": b["rtt_ms"],
-                            "cpu_load": b["cpu_load"],
-                            "tq": b["tq"],
-                        }
-                        for b in ranked_bids
-                    ],
-                    "execution": result_msg,
-                }
-            except asyncio.TimeoutError:
-                continue
-            finally:
-                self._pending_results.pop(task_id, None)
+            assert result_msg is not None
 
-        raise RuntimeError("Seluruh node kandidat gagal merespons eksekusi task")
+            if result_msg["output"].get("status") != "COMPLETED":
+                error = f"Executor reported {result_msg['output'].get('status', 'UNKNOWN')} for task {task_id}"
+                self._task_outcomes[task_id] = (fingerprint, None, error)
+                raise RuntimeError(error)
+
+            e2e_ms = round((time.time() - t0) * 1000.0, 2)
+            response = {
+                "task_id": task_id,
+                "auction_id": auction_id,
+                "priority": priority,
+                "coordinator": self.node_id,
+                "assigned_node": candidate["bidder_id"],
+                "winning_qos_score": candidate["qos_score"],
+                "consensus_ms": consensus_ms,
+                "e2e_latency_ms": e2e_ms,
+                "reachable_bidders": [bid["bidder_id"] for bid in ranked_bids],
+                "bids_detail": [
+                    {
+                        "node": bid["bidder_id"],
+                        "qos_score": bid["qos_score"],
+                        "rtt_ms": bid["rtt_ms"],
+                        "cpu_load": bid["cpu_load"],
+                        "tq": bid["tq"],
+                    }
+                    for bid in ranked_bids
+                ],
+                "execution": result_msg,
+            }
+            self._task_outcomes[task_id] = (fingerprint, response, "")
+            return response
+        finally:
+            if award_dispatched and task_id not in self._task_outcomes:
+                self._task_outcomes[task_id] = (
+                    fingerprint, None, "Task outcome unknown after interrupted AWARD",
+                )
+            self._pending_auctions.pop(auction_id, None)
+            self._auction_tasks.pop(auction_id, None)
+            self._pending_results.pop(auction_id, None)
+            self._expected_results.pop(auction_id, None)
+            self._inflight_tasks.discard(task_id)

@@ -1,2 +1,4 @@
 # Containerlab generates local credentials and topology state here.
 clab-edge-mesh-cnp/
+__pycache__/
+*.pyc
