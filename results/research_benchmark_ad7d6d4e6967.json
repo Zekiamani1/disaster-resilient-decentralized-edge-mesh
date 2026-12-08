@@ -1,0 +1,1476 @@
+{
+  "metadata": {
+    "run_id": "ad7d6d4e6967",
+    "timestamp_utc": "2026-12-08T18:29:34.754167+00:00",
+    "git_commit": "e392816a920462de9a0d8aa71abe3eae39812a44",
+    "host_kernel": "7.3.7-arch1-1",
+    "topology": "topology.clab.yml",
+    "git_dirty": true,
+    "topology_sha256": "408b039ac10e2b58f7a606f0b858c126388618847b8c9070b7d97572c7dae0d6",
+    "node_count": 9,
+    "seed": 10,
+    "repeats": 1,
+    "tasks_per_case_per_mode": 6,
+    "complexity_s": 0.1,
+    "voice_packets_per_case_mode": 100,
+    "alerts_per_case_mode": 1,
+    "scenarios": [
+      "split"
+    ],
+    "loss_pct": [
+      5.0
+    ],
+    "modes": [
+      "cnp",
+      "greedy_local",
+      "plain_batman",
+      "centralized_k3s"
+    ],
+    "traffic_mix": "2:1 SOS:STATUS_UPDATE; sources node1/node4; fixed seed",
+    "latency_definition": "host-observed docker exec + HTTP + execution; successes only",
+    "p99_definition": "nearest-rank percentile of successful SOS task latency, >=100 samples",
+    "overhead_definition": "application UDP sent bytes/packets and BATMAN mgmt_tx counters summed across nine agents; BATMAN includes background control traffic",
+    "node_netem_profiles": {
+      "node1": {
+        "NETEM_JITTER": "3ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "10ms"
+      },
+      "node2": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "8ms"
+      },
+      "node3": {
+        "NETEM_JITTER": "5ms",
+        "NETEM_LOSS": "5%",
+        "NETEM_DELAY": "20ms"
+      },
+      "node4": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "3%",
+        "NETEM_DELAY": "12ms"
+      },
+      "node5": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "6ms"
+      },
+      "node6": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "14ms"
+      },
+      "node7": {
+        "NETEM_JITTER": "3ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "9ms"
+      },
+      "node8": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "3%",
+        "NETEM_DELAY": "16ms"
+      },
+      "node9": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "7ms"
+      }
+    }
+  },
+  "cases": [
+    {
+      "repetition": 0,
+      "seed": 10,
+      "scenario": "split",
+      "loss_pct": 5.0,
+      "applied": {
+        "scenario": "split",
+        "loss_pct": 5.0,
+        "change_duration_ms": 1881.75
+      },
+      "convergence_probe_ms": 18654.77,
+      "modes": {
+        "cnp": {
+          "summary": {
+            "submitted": 6,
+            "completed": 6,
+            "completion_pct": 100.0,
+            "completion_wilson_95_pct": [
+              60.97,
+              100
+            ],
+            "mean_latency_ms": 662.36,
+            "mean_latency_bootstrap_95_ms": [
+              506.86,
+              966.93
+            ],
+            "p50_latency_ms": 508.64,
+            "p95_latency_ms": 1421.01,
+            "p99_sos_task_latency_ms": null,
+            "sos_success_samples": 4,
+            "by_priority": {
+              "SOS": {
+                "submitted": 4,
+                "completed": 4,
+                "completion_pct": 100.0
+              },
+              "STATUS_UPDATE": {
+                "submitted": 2,
+                "completed": 2,
+                "completion_pct": 100.0
+              }
+            },
+            "by_source_node": {
+              "node1": {
+                "submitted": 4,
+                "completed": 4,
+                "completion_pct": 100.0
+              },
+              "node4": {
+                "submitted": 2,
+                "completed": 2,
+                "completion_pct": 100.0
+              }
+            },
+            "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+          },
+          "signaling_overhead": {
+            "packets": {
+              "received/AWARD": 7,
+              "received/CFP": 28,
+              "received/HEARTBEAT": 191,
+              "received/PROPOSE": 27,
+              "received/RESULT": 6,
+              "sent/AWARD": 7,
+              "sent/CFP": 6,
+              "sent/HEARTBEAT": 41,
+              "sent/PROPOSE": 28,
+              "sent/RESULT": 7
+            },
+            "bytes": {
+              "received/AWARD": 3431,
+              "received/CFP": 12099,
+              "received/HEARTBEAT": 41218,
+              "received/PROPOSE": 11176,
+              "received/RESULT": 2802,
+              "sent/AWARD": 3431,
+              "sent/CFP": 2594,
+              "sent/HEARTBEAT": 8845,
+              "sent/PROPOSE": 11597,
+              "sent/RESULT": 3276
+            }
+          },
+          "cnp_overhead_per_submitted_task": {
+            "packets": 8.0,
+            "bytes": 3483.0
+          },
+          "batman_management_overhead": {
+            "status": "measured",
+            "packets": 422,
+            "bytes": 29184,
+            "note": "interval totals include background BATMAN originator/control traffic"
+          },
+          "emergency_voice_probe": {
+            "target_ip": "10.10.0.5",
+            "session_id": 3171871585,
+            "sent": 100,
+            "received": 94,
+            "packet_loss_pct": 6.0,
+            "p50_packet_latency_ms": 12.465,
+            "p95_packet_latency_ms": 16.019,
+            "p99_packet_latency_ms": null,
+            "p99_note": "requires >=100 received packets"
+          },
+          "emergency_alert_probe": {
+            "sent": 1,
+            "received": 1,
+            "delivery_pct": 100.0
+          },
+          "records": [
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-001",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-001",
+                "auction_id": "1ca1d19a5d894a85aa7c15a41f6f3404",
+                "priority": "SOS",
+                "coordinator": "node1",
+                "assigned_node": "node1",
+                "winning_qos_score": 89.35,
+                "consensus_ms": 351.84,
+                "e2e_latency_ms": 453.2,
+                "reachable_bidders": [
+                  "node1",
+                  "node2",
+                  "node7"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node1",
+                    "qos_score": 89.35,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 46.94,
+                    "tq": 255
+                  },
+                  {
+                    "node": "node2",
+                    "qos_score": 79.32,
+                    "rtt_ms": 16.64,
+                    "cpu_load": 11.88,
+                    "tq": 198
+                  },
+                  {
+                    "node": "node7",
+                    "qos_score": 53.86,
+                    "rtt_ms": 20.71,
+                    "cpu_load": 33.71,
+                    "tq": 126
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-001",
+                  "auction_id": "1ca1d19a5d894a85aa7c15a41f6f3404",
+                  "executed_by": "node1",
+                  "executor_ip": "10.10.0.1",
+                  "coordinator_id": "node1",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 0",
+                    "exec_duration_ms": 100.81
+                  },
+                  "priority": "SOS",
+                  "message_id": "5731298e84dd45149a3397fc7779baa1",
+                  "sent_at": 1796754605.303205
+                }
+              },
+              "observed_latency_ms": 509.33
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-002",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-002",
+                "auction_id": "fdf52a8f7dd4430aae6b7bf13147a99e",
+                "priority": "SOS",
+                "coordinator": "node1",
+                "assigned_node": "node1",
+                "winning_qos_score": 86.54,
+                "consensus_ms": 350.94,
+                "e2e_latency_ms": 452.1,
+                "reachable_bidders": [
+                  "node1",
+                  "node2",
+                  "node7",
+                  "node3",
+                  "node6"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node1",
+                    "qos_score": 86.54,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 61.02,
+                    "tq": 255
+                  },
+                  {
+                    "node": "node2",
+                    "qos_score": 80.2,
+                    "rtt_ms": 15.41,
+                    "cpu_load": 11.35,
+                    "tq": 198
+                  },
+                  {
+                    "node": "node7",
+                    "qos_score": 68.75,
+                    "rtt_ms": 19.96,
+                    "cpu_load": 33.68,
+                    "tq": 168
+                  },
+                  {
+                    "node": "node3",
+                    "qos_score": 65.79,
+                    "rtt_ms": 27.09,
+                    "cpu_load": 26.71,
+                    "tq": 169
+                  },
+                  {
+                    "node": "node6",
+                    "qos_score": 59.82,
+                    "rtt_ms": 40.52,
+                    "cpu_load": 19.71,
+                    "tq": 177
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-002",
+                  "auction_id": "fdf52a8f7dd4430aae6b7bf13147a99e",
+                  "executed_by": "node1",
+                  "executor_ip": "10.10.0.1",
+                  "coordinator_id": "node1",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 1",
+                    "exec_duration_ms": 100.35
+                  },
+                  "priority": "SOS",
+                  "message_id": "feaaa69371e04b3992c0596a8239cb92",
+                  "sent_at": 1796754605.8104672
+                }
+              },
+              "observed_latency_ms": 507.48
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-003",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node5",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-003",
+                "auction_id": "98dc8401190645819cab3738ae147d1b",
+                "priority": "STATUS_UPDATE",
+                "coordinator": "node4",
+                "assigned_node": "node5",
+                "winning_qos_score": 84.43,
+                "consensus_ms": 351.77,
+                "e2e_latency_ms": 469.54,
+                "reachable_bidders": [
+                  "node5",
+                  "node9",
+                  "node4"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node5",
+                    "qos_score": 84.43,
+                    "rtt_ms": 18.15,
+                    "cpu_load": 9.53,
+                    "tq": 184
+                  },
+                  {
+                    "node": "node9",
+                    "qos_score": 80.46,
+                    "rtt_ms": 20.19,
+                    "cpu_load": 13.53,
+                    "tq": 172
+                  },
+                  {
+                    "node": "node4",
+                    "qos_score": 72.59,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 41.53,
+                    "tq": 255
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-003",
+                  "auction_id": "98dc8401190645819cab3738ae147d1b",
+                  "executed_by": "node5",
+                  "executor_ip": "10.10.0.5",
+                  "coordinator_id": "node4",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 2",
+                    "exec_duration_ms": 100.62
+                  },
+                  "priority": "STATUS_UPDATE",
+                  "message_id": "7e90ddcfb31d4352a0fa96c053396115",
+                  "sent_at": 1796754606.3271804
+                }
+              },
+              "observed_latency_ms": 523.57
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-004",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-004",
+                "auction_id": "43fe3324bb33414b8920663af1a0b880",
+                "priority": "SOS",
+                "coordinator": "node1",
+                "assigned_node": "node1",
+                "winning_qos_score": 84.52,
+                "consensus_ms": 352.03,
+                "e2e_latency_ms": 453.56,
+                "reachable_bidders": [
+                  "node1",
+                  "node2",
+                  "node3",
+                  "node6",
+                  "node7"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node1",
+                    "qos_score": 84.52,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 71.12,
+                    "tq": 255
+                  },
+                  {
+                    "node": "node2",
+                    "qos_score": 78.33,
+                    "rtt_ms": 18.59,
+                    "cpu_load": 10.68,
+                    "tq": 198
+                  },
+                  {
+                    "node": "node3",
+                    "qos_score": 65.14,
+                    "rtt_ms": 28.44,
+                    "cpu_load": 25.68,
+                    "tq": 169
+                  },
+                  {
+                    "node": "node6",
+                    "qos_score": 58.25,
+                    "rtt_ms": 43.15,
+                    "cpu_load": 18.61,
+                    "tq": 176
+                  },
+                  {
+                    "node": "node7",
+                    "qos_score": 54.93,
+                    "rtt_ms": 19.36,
+                    "cpu_load": 32.6,
+                    "tq": 126
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-004",
+                  "auction_id": "43fe3324bb33414b8920663af1a0b880",
+                  "executed_by": "node1",
+                  "executor_ip": "10.10.0.1",
+                  "coordinator_id": "node1",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 3",
+                    "exec_duration_ms": 100.61
+                  },
+                  "priority": "SOS",
+                  "message_id": "29ff0dcee50346ff84926edabbeecec7",
+                  "sent_at": 1796754606.841276
+                }
+              },
+              "observed_latency_ms": 508.64
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-005",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node4",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-005",
+                "auction_id": "bb7dd84ace834c88af24745006c7dd6d",
+                "priority": "SOS",
+                "coordinator": "node4",
+                "assigned_node": "node4",
+                "winning_qos_score": 90.65,
+                "consensus_ms": 350.85,
+                "e2e_latency_ms": 452.28,
+                "reachable_bidders": [
+                  "node4",
+                  "node5",
+                  "node9"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node4",
+                    "qos_score": 90.65,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 40.44,
+                    "tq": 255
+                  },
+                  {
+                    "node": "node5",
+                    "qos_score": 76.7,
+                    "rtt_ms": 15.71,
+                    "cpu_load": 18.27,
+                    "tq": 184
+                  },
+                  {
+                    "node": "node9",
+                    "qos_score": 74.56,
+                    "rtt_ms": 18.39,
+                    "cpu_load": 12.29,
+                    "tq": 172
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-005",
+                  "auction_id": "bb7dd84ace834c88af24745006c7dd6d",
+                  "executed_by": "node4",
+                  "executor_ip": "10.10.0.4",
+                  "coordinator_id": "node4",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 4",
+                    "exec_duration_ms": 100.33
+                  },
+                  "priority": "SOS",
+                  "message_id": "0d33f9c4f907451da8bb6cff582728a2",
+                  "sent_at": 1796754607.3457296
+                }
+              },
+              "observed_latency_ms": 504.11
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "cnp",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-cnp-006",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node2",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-cnp-006",
+                "auction_id": "e8133b010f8146c88da7a89d72775041",
+                "priority": "STATUS_UPDATE",
+                "coordinator": "node1",
+                "assigned_node": "node2",
+                "winning_qos_score": 84.95,
+                "consensus_ms": 350.8,
+                "e2e_latency_ms": 1369.05,
+                "reachable_bidders": [
+                  "node2",
+                  "node6",
+                  "node3",
+                  "node7",
+                  "node1"
+                ],
+                "bids_detail": [
+                  {
+                    "node": "node2",
+                    "qos_score": 84.95,
+                    "rtt_ms": 18.04,
+                    "cpu_load": 10.33,
+                    "tq": 197
+                  },
+                  {
+                    "node": "node6",
+                    "qos_score": 72.64,
+                    "rtt_ms": 44.06,
+                    "cpu_load": 18.32,
+                    "tq": 176
+                  },
+                  {
+                    "node": "node3",
+                    "qos_score": 70.71,
+                    "rtt_ms": 28.99,
+                    "cpu_load": 25.32,
+                    "tq": 169
+                  },
+                  {
+                    "node": "node7",
+                    "qos_score": 68.45,
+                    "rtt_ms": 17.57,
+                    "cpu_load": 32.36,
+                    "tq": 168
+                  },
+                  {
+                    "node": "node1",
+                    "qos_score": 46.69,
+                    "rtt_ms": 2.0,
+                    "cpu_load": 81.37,
+                    "tq": 255
+                  }
+                ],
+                "execution": {
+                  "type": "RESULT",
+                  "task_id": "ad7d6d4e6967-split-L5-R0-cnp-006",
+                  "auction_id": "e8133b010f8146c88da7a89d72775041",
+                  "executed_by": "node2",
+                  "executor_ip": "10.10.0.2",
+                  "coordinator_id": "node1",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 5",
+                    "exec_duration_ms": 100.42
+                  },
+                  "priority": "STATUS_UPDATE",
+                  "message_id": "ac24e6071ad34760a13b14785e180937",
+                  "sent_at": 1796754608.7614505
+                }
+              },
+              "observed_latency_ms": 1421.01
+            }
+          ]
+        },
+        "greedy_local": {
+          "summary": {
+            "submitted": 6,
+            "completed": 6,
+            "completion_pct": 100.0,
+            "completion_wilson_95_pct": [
+              60.97,
+              100
+            ],
+            "mean_latency_ms": 154.04,
+            "mean_latency_bootstrap_95_ms": [
+              153.42,
+              154.89
+            ],
+            "p50_latency_ms": 153.74,
+            "p95_latency_ms": 155.95,
+            "p99_sos_task_latency_ms": null,
+            "sos_success_samples": 4,
+            "by_priority": {
+              "SOS": {
+                "submitted": 4,
+                "completed": 4,
+                "completion_pct": 100.0
+              },
+              "STATUS_UPDATE": {
+                "submitted": 2,
+                "completed": 2,
+                "completion_pct": 100.0
+              }
+            },
+            "by_source_node": {
+              "node1": {
+                "submitted": 4,
+                "completed": 4,
+                "completion_pct": 100.0
+              },
+              "node4": {
+                "submitted": 2,
+                "completed": 2,
+                "completion_pct": 100.0
+              }
+            },
+            "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+          },
+          "signaling_overhead": {
+            "packets": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 160,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 36,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            },
+            "bytes": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 34533,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 7770,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            }
+          },
+          "cnp_overhead_per_submitted_task": {
+            "packets": 0.0,
+            "bytes": 0.0
+          },
+          "batman_management_overhead": {
+            "status": "measured",
+            "packets": 360,
+            "bytes": 24840,
+            "note": "interval totals include background BATMAN originator/control traffic"
+          },
+          "emergency_voice_probe": {
+            "target_ip": "10.10.0.5",
+            "session_id": 797722126,
+            "sent": 100,
+            "received": 93,
+            "packet_loss_pct": 7.0,
+            "p50_packet_latency_ms": 12.383,
+            "p95_packet_latency_ms": 15.749,
+            "p99_packet_latency_ms": null,
+            "p99_note": "requires >=100 received packets"
+          },
+          "emergency_alert_probe": {
+            "sent": 1,
+            "received": 1,
+            "delivery_pct": 100.0
+          },
+          "records": [
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-001",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-001",
+                "priority": "SOS",
+                "assigned_node": "node1",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 0",
+                  "exec_duration_ms": 100.33
+                },
+                "execution_latency_ms": 100.39
+              },
+              "observed_latency_ms": 155.95
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-002",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-002",
+                "priority": "SOS",
+                "assigned_node": "node1",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 1",
+                  "exec_duration_ms": 100.34
+                },
+                "execution_latency_ms": 100.4
+              },
+              "observed_latency_ms": 152.79
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-003",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node4",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-003",
+                "priority": "STATUS_UPDATE",
+                "assigned_node": "node4",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 2",
+                  "exec_duration_ms": 100.69
+                },
+                "execution_latency_ms": 100.77
+              },
+              "observed_latency_ms": 153.74
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-004",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-004",
+                "priority": "SOS",
+                "assigned_node": "node1",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 3",
+                  "exec_duration_ms": 100.38
+                },
+                "execution_latency_ms": 100.45
+              },
+              "observed_latency_ms": 153.72
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-005",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node4",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-005",
+                "priority": "SOS",
+                "assigned_node": "node4",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 4",
+                  "exec_duration_ms": 100.52
+                },
+                "execution_latency_ms": 100.63
+              },
+              "observed_latency_ms": 154.05
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "greedy_local",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-006",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node1",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-greedy_local-006",
+                "priority": "STATUS_UPDATE",
+                "assigned_node": "node1",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 5",
+                  "exec_duration_ms": 100.35
+                },
+                "execution_latency_ms": 100.43
+              },
+              "observed_latency_ms": 153.99
+            }
+          ]
+        },
+        "plain_batman": {
+          "summary": {
+            "submitted": 6,
+            "completed": 2,
+            "completion_pct": 33.33,
+            "completion_wilson_95_pct": [
+              9.68,
+              70.0
+            ],
+            "mean_latency_ms": 821.29,
+            "mean_latency_bootstrap_95_ms": [
+              197.5,
+              1445.08
+            ],
+            "p50_latency_ms": 197.5,
+            "p95_latency_ms": 1445.08,
+            "p99_sos_task_latency_ms": null,
+            "sos_success_samples": 1,
+            "by_priority": {
+              "SOS": {
+                "submitted": 4,
+                "completed": 1,
+                "completion_pct": 25.0
+              },
+              "STATUS_UPDATE": {
+                "submitted": 2,
+                "completed": 1,
+                "completion_pct": 50.0
+              }
+            },
+            "by_source_node": {
+              "node1": {
+                "submitted": 4,
+                "completed": 0,
+                "completion_pct": 0.0
+              },
+              "node4": {
+                "submitted": 2,
+                "completed": 2,
+                "completion_pct": 100.0
+              }
+            },
+            "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+          },
+          "signaling_overhead": {
+            "packets": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 613,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 135,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            },
+            "bytes": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 132241,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 29124,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            }
+          },
+          "cnp_overhead_per_submitted_task": {
+            "packets": 0.0,
+            "bytes": 0.0
+          },
+          "batman_management_overhead": {
+            "status": "measured",
+            "packets": 1357,
+            "bytes": 94678,
+            "note": "interval totals include background BATMAN originator/control traffic"
+          },
+          "emergency_voice_probe": {
+            "target_ip": "10.10.0.5",
+            "session_id": 1161439411,
+            "sent": 100,
+            "received": 94,
+            "packet_loss_pct": 6.0,
+            "p50_packet_latency_ms": 12.332,
+            "p95_packet_latency_ms": 15.74,
+            "p99_packet_latency_ms": null,
+            "p99_note": "requires >=100 received packets"
+          },
+          "emergency_alert_probe": {
+            "sent": 1,
+            "received": 0,
+            "delivery_pct": 0.0
+          },
+          "records": [
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-001",
+              "priority": "SOS",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node1', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-plain_batman-001\", \"priority\": \"SOS\", \"payload\": \"synthetic emergency event 0\", \"complexity\": 0.1}', 'http://10.10.0.5:8000/baseline/execute_local']' returned non-zero exit status 7.: curl: (7) Failed to connect to 10.10.0.5 port 8000 after 3103 ms: Could not connect to server",
+              "observed_latency_ms": 3159.84
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-002",
+              "priority": "SOS",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node1', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-plain_batman-002\", \"priority\": \"SOS\", \"payload\": \"synthetic emergency event 1\", \"complexity\": 0.1}', 'http://10.10.0.5:8000/baseline/execute_local']' returned non-zero exit status 7.: curl: (7) Failed to connect to 10.10.0.5 port 8000 after 3085 ms: Could not connect to server",
+              "observed_latency_ms": 3135.9
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-003",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node5",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-003",
+                "priority": "STATUS_UPDATE",
+                "assigned_node": "node5",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 2",
+                  "exec_duration_ms": 100.4
+                },
+                "execution_latency_ms": 100.47
+              },
+              "observed_latency_ms": 197.5
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-004",
+              "priority": "SOS",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node1', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-plain_batman-004\", \"priority\": \"SOS\", \"payload\": \"synthetic emergency event 3\", \"complexity\": 0.1}', 'http://10.10.0.5:8000/baseline/execute_local']' returned non-zero exit status 7.: curl: (7) Failed to connect to 10.10.0.5 port 8000 after 3078 ms: Could not connect to server",
+              "observed_latency_ms": 3130.19
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-005",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node5",
+              "response": {
+                "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-005",
+                "priority": "SOS",
+                "assigned_node": "node5",
+                "output": {
+                  "status": "COMPLETED",
+                  "processed_payload": "synthetic emergency event 4",
+                  "exec_duration_ms": 100.87
+                },
+                "execution_latency_ms": 100.95
+              },
+              "observed_latency_ms": 1445.08
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "plain_batman",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-plain_batman-006",
+              "priority": "STATUS_UPDATE",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node1', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-plain_batman-006\", \"priority\": \"STATUS_UPDATE\", \"payload\": \"synthetic emergency event 5\", \"complexity\": 0.1}', 'http://10.10.0.5:8000/baseline/execute_local']' returned non-zero exit status 7.: curl: (7) Failed to connect to 10.10.0.5 port 8000 after 3111 ms: Could not connect to server",
+              "observed_latency_ms": 3162.95
+            }
+          ]
+        },
+        "centralized_k3s": {
+          "summary": {
+            "submitted": 6,
+            "completed": 4,
+            "completion_pct": 66.67,
+            "completion_wilson_95_pct": [
+              30.0,
+              90.32
+            ],
+            "mean_latency_ms": 1975.03,
+            "mean_latency_bootstrap_95_ms": [
+              1481.18,
+              2232.97
+            ],
+            "p50_latency_ms": 2207.84,
+            "p95_latency_ms": 2241.35,
+            "p99_sos_task_latency_ms": null,
+            "sos_success_samples": 3,
+            "by_priority": {
+              "SOS": {
+                "submitted": 4,
+                "completed": 3,
+                "completion_pct": 75.0
+              },
+              "STATUS_UPDATE": {
+                "submitted": 2,
+                "completed": 1,
+                "completion_pct": 50.0
+              }
+            },
+            "by_source_node": {
+              "node1": {
+                "submitted": 4,
+                "completed": 4,
+                "completion_pct": 100.0
+              },
+              "node4": {
+                "submitted": 2,
+                "completed": 0,
+                "completion_pct": 0.0
+              }
+            },
+            "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+          },
+          "signaling_overhead": {
+            "packets": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 533,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 117,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            },
+            "bytes": {
+              "received/AWARD": 0,
+              "received/CFP": 0,
+              "received/HEARTBEAT": 115000,
+              "received/PROPOSE": 0,
+              "received/RESULT": 0,
+              "sent/AWARD": 0,
+              "sent/CFP": 0,
+              "sent/HEARTBEAT": 25243,
+              "sent/PROPOSE": 0,
+              "sent/RESULT": 0
+            }
+          },
+          "cnp_overhead_per_submitted_task": {
+            "packets": 0.0,
+            "bytes": 0.0
+          },
+          "batman_management_overhead": {
+            "status": "measured",
+            "packets": 1139,
+            "bytes": 79310,
+            "note": "interval totals include background BATMAN originator/control traffic"
+          },
+          "emergency_voice_probe": {
+            "target_ip": "10.10.0.5",
+            "session_id": 3135228398,
+            "sent": 100,
+            "received": 98,
+            "packet_loss_pct": 2.0,
+            "p50_packet_latency_ms": 12.833,
+            "p95_packet_latency_ms": 16.055,
+            "p99_packet_latency_ms": null,
+            "p99_note": "requires >=100 received packets"
+          },
+          "emergency_alert_probe": {
+            "sent": 1,
+            "received": 1,
+            "delivery_pct": 100.0
+          },
+          "records": [
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-001",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node2",
+              "response": {
+                "baseline": "centralized_k3s",
+                "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-001",
+                "priority": "SOS",
+                "source_node": "node1",
+                "assigned_node": "node2",
+                "decision_latency_ms": 2017.38,
+                "e2e_latency_ms": 2154.27,
+                "reachable_candidates": [
+                  "node1",
+                  "node2",
+                  "node3",
+                  "node6",
+                  "node7"
+                ],
+                "execution": {
+                  "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-001",
+                  "priority": "SOS",
+                  "assigned_node": "node2",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 0",
+                    "exec_duration_ms": 100.34
+                  },
+                  "execution_latency_ms": 100.42
+                }
+              },
+              "observed_latency_ms": 2214.01
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-002",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node6",
+              "response": {
+                "baseline": "centralized_k3s",
+                "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-002",
+                "priority": "SOS",
+                "source_node": "node1",
+                "assigned_node": "node6",
+                "decision_latency_ms": 913.35,
+                "e2e_latency_ms": 1184.95,
+                "reachable_candidates": [
+                  "node1",
+                  "node2",
+                  "node3",
+                  "node6",
+                  "node7"
+                ],
+                "execution": {
+                  "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-002",
+                  "priority": "SOS",
+                  "assigned_node": "node6",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 1",
+                    "exec_duration_ms": 100.33
+                  },
+                  "execution_latency_ms": 100.41
+                }
+              },
+              "observed_latency_ms": 1236.9
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-003",
+              "priority": "STATUS_UPDATE",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node4', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-centralized_k3s-003\", \"priority\": \"STATUS_UPDATE\", \"payload\": \"synthetic emergency event 2\", \"complexity\": 0.1, \"source_node\": \"node4\"}', 'http://k3d-edge-baseline-server-0:8000/submit_task']' returned non-zero exit status 22.: curl: (22) The requested URL returned error: 503\n{\"detail\":\"source unreachable from central master: HTTP Error 503: Service Unavailable\"}",
+              "observed_latency_ms": 2066.08
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-004",
+              "priority": "SOS",
+              "success": true,
+              "assigned_node": "node2",
+              "response": {
+                "baseline": "centralized_k3s",
+                "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-004",
+                "priority": "SOS",
+                "source_node": "node1",
+                "assigned_node": "node2",
+                "decision_latency_ms": 2016.45,
+                "e2e_latency_ms": 2155.85,
+                "reachable_candidates": [
+                  "node1",
+                  "node2",
+                  "node3",
+                  "node6",
+                  "node7"
+                ],
+                "execution": {
+                  "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-004",
+                  "priority": "SOS",
+                  "assigned_node": "node2",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 3",
+                    "exec_duration_ms": 100.4
+                  },
+                  "execution_latency_ms": 100.48
+                }
+              },
+              "observed_latency_ms": 2207.84
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node4",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-005",
+              "priority": "SOS",
+              "success": false,
+              "error": "Command '['sudo', 'docker', 'exec', 'clab-edge-mesh-cnp-node4', 'curl', '--noproxy', '*', '-sS', '--fail-with-body', '--max-time', '25', '-H', 'Content-Type: application/json', '-d', '{\"task_id\": \"ad7d6d4e6967-split-L5-R0-centralized_k3s-005\", \"priority\": \"SOS\", \"payload\": \"synthetic emergency event 4\", \"complexity\": 0.1, \"source_node\": \"node4\"}', 'http://k3d-edge-baseline-server-0:8000/submit_task']' returned non-zero exit status 22.: curl: (22) The requested URL returned error: 503\n{\"detail\":\"source unreachable from central master: HTTP Error 503: Service Unavailable\"}",
+              "observed_latency_ms": 2058.35
+            },
+            {
+              "phase": "split-L5-R0",
+              "mode": "centralized_k3s",
+              "source_node": "node1",
+              "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-006",
+              "priority": "STATUS_UPDATE",
+              "success": true,
+              "assigned_node": "node2",
+              "response": {
+                "baseline": "centralized_k3s",
+                "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-006",
+                "priority": "STATUS_UPDATE",
+                "source_node": "node1",
+                "assigned_node": "node2",
+                "decision_latency_ms": 2017.53,
+                "e2e_latency_ms": 2189.16,
+                "reachable_candidates": [
+                  "node1",
+                  "node2",
+                  "node3",
+                  "node6",
+                  "node7"
+                ],
+                "execution": {
+                  "task_id": "ad7d6d4e6967-split-L5-R0-centralized_k3s-006",
+                  "priority": "STATUS_UPDATE",
+                  "assigned_node": "node2",
+                  "output": {
+                    "status": "COMPLETED",
+                    "processed_payload": "synthetic emergency event 5",
+                    "exec_duration_ms": 101.33
+                  },
+                  "execution_latency_ms": 101.41
+                }
+              },
+              "observed_latency_ms": 2241.35
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "split/5%/centralized_k3s": {
+      "submitted": 6,
+      "completed": 4,
+      "completion_pct": 66.67,
+      "completion_wilson_95_pct": [
+        30.0,
+        90.32
+      ],
+      "mean_latency_ms": 1975.03,
+      "mean_latency_bootstrap_95_ms": [
+        1481.18,
+        2232.97
+      ],
+      "p50_latency_ms": 2207.84,
+      "p95_latency_ms": 2241.35,
+      "p99_sos_task_latency_ms": null,
+      "sos_success_samples": 3,
+      "by_priority": {
+        "SOS": {
+          "submitted": 4,
+          "completed": 3,
+          "completion_pct": 75.0
+        },
+        "STATUS_UPDATE": {
+          "submitted": 2,
+          "completed": 1,
+          "completion_pct": 50.0
+        }
+      },
+      "by_source_node": {
+        "node1": {
+          "submitted": 4,
+          "completed": 4,
+          "completion_pct": 100.0
+        },
+        "node4": {
+          "submitted": 2,
+          "completed": 0,
+          "completion_pct": 0.0
+        }
+      },
+      "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+    },
+    "split/5%/cnp": {
+      "submitted": 6,
+      "completed": 6,
+      "completion_pct": 100.0,
+      "completion_wilson_95_pct": [
+        60.97,
+        100
+      ],
+      "mean_latency_ms": 662.36,
+      "mean_latency_bootstrap_95_ms": [
+        506.86,
+        966.93
+      ],
+      "p50_latency_ms": 508.64,
+      "p95_latency_ms": 1421.01,
+      "p99_sos_task_latency_ms": null,
+      "sos_success_samples": 4,
+      "by_priority": {
+        "SOS": {
+          "submitted": 4,
+          "completed": 4,
+          "completion_pct": 100.0
+        },
+        "STATUS_UPDATE": {
+          "submitted": 2,
+          "completed": 2,
+          "completion_pct": 100.0
+        }
+      },
+      "by_source_node": {
+        "node1": {
+          "submitted": 4,
+          "completed": 4,
+          "completion_pct": 100.0
+        },
+        "node4": {
+          "submitted": 2,
+          "completed": 2,
+          "completion_pct": 100.0
+        }
+      },
+      "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+    },
+    "split/5%/greedy_local": {
+      "submitted": 6,
+      "completed": 6,
+      "completion_pct": 100.0,
+      "completion_wilson_95_pct": [
+        60.97,
+        100
+      ],
+      "mean_latency_ms": 154.04,
+      "mean_latency_bootstrap_95_ms": [
+        153.42,
+        154.89
+      ],
+      "p50_latency_ms": 153.74,
+      "p95_latency_ms": 155.95,
+      "p99_sos_task_latency_ms": null,
+      "sos_success_samples": 4,
+      "by_priority": {
+        "SOS": {
+          "submitted": 4,
+          "completed": 4,
+          "completion_pct": 100.0
+        },
+        "STATUS_UPDATE": {
+          "submitted": 2,
+          "completed": 2,
+          "completion_pct": 100.0
+        }
+      },
+      "by_source_node": {
+        "node1": {
+          "submitted": 4,
+          "completed": 4,
+          "completion_pct": 100.0
+        },
+        "node4": {
+          "submitted": 2,
+          "completed": 2,
+          "completion_pct": 100.0
+        }
+      },
+      "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+    },
+    "split/5%/plain_batman": {
+      "submitted": 6,
+      "completed": 2,
+      "completion_pct": 33.33,
+      "completion_wilson_95_pct": [
+        9.68,
+        70.0
+      ],
+      "mean_latency_ms": 821.29,
+      "mean_latency_bootstrap_95_ms": [
+        197.5,
+        1445.08
+      ],
+      "p50_latency_ms": 197.5,
+      "p95_latency_ms": 1445.08,
+      "p99_sos_task_latency_ms": null,
+      "sos_success_samples": 1,
+      "by_priority": {
+        "SOS": {
+          "submitted": 4,
+          "completed": 1,
+          "completion_pct": 25.0
+        },
+        "STATUS_UPDATE": {
+          "submitted": 2,
+          "completed": 1,
+          "completion_pct": 50.0
+        }
+      },
+      "by_source_node": {
+        "node1": {
+          "submitted": 4,
+          "completed": 0,
+          "completion_pct": 0.0
+        },
+        "node4": {
+          "submitted": 2,
+          "completed": 2,
+          "completion_pct": 100.0
+        }
+      },
+      "p99_note": "SOS task latency; requires >=100 successful SOS samples"
+    }
+  },
+  "error": null
+}
