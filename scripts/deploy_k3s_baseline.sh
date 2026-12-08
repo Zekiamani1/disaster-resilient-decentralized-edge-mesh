@@ -14,9 +14,13 @@ if ! docker info >/dev/null 2>&1; then
 fi
 "${DOCKER_CMD[@]}" info >/dev/null
 
+cluster_exists=0
 if "${DOCKER_CMD[@]}" container inspect k3d-edge-baseline-server-0 >/dev/null 2>&1; then
-    echo "k3d cluster edge-baseline already exists. Inspect it before changing the deployment." >&2
-    exit 1
+    cluster_exists=1
+    if [ "$("${DOCKER_CMD[@]}" inspect -f '{{.State.Running}}' k3d-edge-baseline-server-0)" != true ]; then
+        echo "k3d cluster edge-baseline exists but is stopped. Start it before deploying." >&2
+        exit 1
+    fi
 fi
 
 "${DOCKER_CMD[@]}" network inspect clab >/dev/null
@@ -36,12 +40,16 @@ if ! [[ "$gateway_ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 
 "${DOCKER_CMD[@]}" build -t edge-mesh-poc:latest .
-"${K3D_CMD[@]}" cluster create edge-baseline --servers 1 --agents 0 \
-    --network clab -p '127.0.0.1:18080:8000@server:0'
+if [ "$cluster_exists" -eq 0 ]; then
+    "${K3D_CMD[@]}" cluster create edge-baseline --servers 1 --agents 0 \
+        --network clab -p '127.0.0.1:18080:8000@server:0'
+else
+    echo "Reusing running k3d cluster edge-baseline."
+fi
 "${K3D_CMD[@]}" image import edge-mesh-poc:latest -c edge-baseline
 sed "s|__GATEWAY_URL__|http://${gateway_ip}:8000|" baseline/k3s-master.yaml | \
-    "${DOCKER_CMD[@]}" exec -i k3d-edge-baseline-server-0 k3s kubectl apply -f -
-"${DOCKER_CMD[@]}" exec k3d-edge-baseline-server-0 k3s kubectl rollout status deployment/edge-master --timeout=120s
+    "${DOCKER_CMD[@]}" exec -i k3d-edge-baseline-server-0 kubectl apply -f -
+"${DOCKER_CMD[@]}" exec k3d-edge-baseline-server-0 kubectl rollout status deployment/edge-master --timeout=120s
 curl -fsS http://127.0.0.1:18080/health
 echo
 echo "Centralized K3s baseline ready at http://127.0.0.1:18080"

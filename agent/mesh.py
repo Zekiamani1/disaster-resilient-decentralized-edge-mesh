@@ -1,16 +1,21 @@
 import asyncio
 import json
+import hashlib
+import hmac
 import math
+import os
 import re
 import socket
 import subprocess
 import time
 import uuid
+from collections import Counter
 from dataclasses import asdict, dataclass
 from typing import Any, Awaitable, Callable, Dict, Optional
 
 import psutil
 from icmplib import async_ping
+from agent.validation import validate_task
 
 
 @dataclass
@@ -27,9 +32,11 @@ class QoSWeights:
     compute: float = 0.34
 
     def normalized(self) -> "QoSWeights":
+        if any(not math.isfinite(value) or value < 0 for value in (self.latency, self.reliability, self.compute)):
+            raise ValueError("QoS weights must be finite and non-negative")
         total = self.latency + self.reliability + self.compute
         if total <= 0:
-            return QoSWeights(0.33, 0.33, 0.34)
+            raise ValueError("QoS weights must have a positive sum")
         return QoSWeights(
             latency=self.latency / total,
             reliability=self.reliability / total,
@@ -65,9 +72,10 @@ class _MeshProtocol(asyncio.DatagramProtocol):
         self.transport = transport
 
     def datagram_received(self, data: bytes, addr):
+        self.mesh._count_packet("received", data)
         try:
-            msg = json.loads(data.decode("utf-8"))
-        except Exception:
+            msg = self.mesh._decode_udp(data)
+        except (ValueError, UnicodeError):
             return
         if not isinstance(msg, dict):
             return
@@ -81,6 +89,8 @@ class _MeshProtocol(asyncio.DatagramProtocol):
             asyncio.create_task(self.mesh._handle_award(msg, addr))
         elif msg_type == "RESULT":
             self.mesh._handle_result(msg, addr)
+        elif msg_type == "HEARTBEAT":
+            self.mesh._handle_heartbeat(msg, addr)
 
 
 class Mesh:
@@ -111,6 +121,7 @@ class Mesh:
         task_handler: Optional[TaskHandler] = None,
         qos_scorer: Optional[QoSScorer] = None,
         metrics_provider: Optional[MetricsProvider] = None,
+        auth_key: Optional[bytes] = None,
     ):
         self.node_id = node_id
         self.mesh_ip = mesh_ip
@@ -130,6 +141,8 @@ class Mesh:
         self.task_handler = task_handler
         self.qos_scorer = qos_scorer
         self.metrics_provider = metrics_provider
+        self.auth_key = auth_key if auth_key is not None else os.getenv("MESH_AUTH_KEY", "").encode("utf-8")
+        self._seen_message_ids: Dict[str, float] = {}
 
         self.active_tasks = 0
         self.completed_tasks = 0
@@ -137,6 +150,7 @@ class Mesh:
         self.last_decay_ts = time.time()
 
         self._protocol: Optional[_MeshProtocol] = None
+        self._priority_send_socket: Optional[socket.socket] = None
         self._pending_auctions: Dict[str, Dict[str, dict]] = {}
         self._auction_tasks: Dict[str, str] = {}
         self._pending_results: Dict[str, asyncio.Future] = {}
@@ -144,6 +158,10 @@ class Mesh:
         self._inflight_tasks: set[str] = set()
         self._task_outcomes: Dict[str, tuple[str, Optional[dict], str]] = {}
         self._execution_cache: Dict[str, tuple[str, str, asyncio.Future]] = {}
+        self._peer_last_seen: Dict[str, float] = {}
+        self._heartbeat_task: Optional[asyncio.Task] = None
+        self._packet_counts: Counter = Counter()
+        self._byte_counts: Counter = Counter()
 
     def set_priority(self, priority: str, weights: QoSWeights):
         """
@@ -179,11 +197,90 @@ class Mesh:
             lambda: _MeshProtocol(self), sock=sock
         )
         self._protocol = protocol
+        self._priority_send_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self._priority_send_socket.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        self._priority_send_socket.setsockopt(socket.IPPROTO_IP, socket.IP_TOS, 0xB8)
+        self._heartbeat_task = asyncio.create_task(self._heartbeat_loop())
+
+    async def stop(self):
+        """Release the heartbeat loop and UDP socket on application shutdown."""
+        if self._heartbeat_task:
+            self._heartbeat_task.cancel()
+            try:
+                await self._heartbeat_task
+            except asyncio.CancelledError:
+                pass
+            self._heartbeat_task = None
+        if self._protocol and self._protocol.transport:
+            self._protocol.transport.close()
+        if self._priority_send_socket:
+            self._priority_send_socket.close()
+            self._priority_send_socket = None
+
+    async def _heartbeat_loop(self):
+        while True:
+            self._send_udp({"type": "HEARTBEAT", "node_id": self.node_id, "mesh_ip": self.mesh_ip}, self.broadcast_ip)
+            await asyncio.sleep(1.0)
+
+    def _handle_heartbeat(self, message: dict, addr: tuple[str, int]):
+        node_id = message.get("node_id")
+        if (isinstance(node_id, str) and node_id in {f"node{i}" for i in range(1, 10)}
+                and node_id != self.node_id and message.get("mesh_ip") == addr[0]
+                and addr[0] == f"10.10.0.{node_id[4:]}"):
+            self._peer_last_seen[node_id] = time.monotonic()
+
+    def _count_packet(self, direction: str, data: bytes):
+        try:
+            message_type = json.loads(data).get("type", "INVALID")
+        except (ValueError, AttributeError, TypeError):
+            message_type = "INVALID"
+        key = f"{direction}/{message_type}"
+        self._packet_counts[key] += 1
+        self._byte_counts[key] += len(data)
+
+    def _encode_udp(self, message: dict) -> bytes:
+        envelope = dict(message)
+        if self.auth_key:
+            envelope.update(message_id=uuid.uuid4().hex, sent_at=time.time())
+            raw = json.dumps(envelope, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+            envelope["signature"] = hmac.new(self.auth_key, raw, hashlib.sha256).hexdigest()
+        data = json.dumps(envelope, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        if len(data) > 8192:
+            raise ValueError("UDP message exceeds 8192 bytes")
+        return data
+
+    def _decode_udp(self, data: bytes) -> dict:
+        if len(data) > 8192:
+            raise ValueError("UDP message exceeds 8192 bytes")
+        message = json.loads(data.decode("utf-8"))
+        if not isinstance(message, dict):
+            raise ValueError("UDP message must be an object")
+        if self.auth_key:
+            signature = message.pop("signature", None)
+            message_id = message.get("message_id")
+            sent_at = message.get("sent_at")
+            if (not isinstance(signature, str) or not isinstance(message_id, str) or len(message_id) != 32
+                    or isinstance(sent_at, bool) or not isinstance(sent_at, (int, float))
+                    or not math.isfinite(sent_at) or abs(time.time() - sent_at) > 30):
+                raise ValueError("invalid UDP authentication envelope")
+            raw = json.dumps(message, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+            expected = hmac.new(self.auth_key, raw, hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(signature, expected) or message_id in self._seen_message_ids:
+                raise ValueError("invalid or repeated UDP signature")
+            self._seen_message_ids[message_id] = time.monotonic()
+            if len(self._seen_message_ids) > 10000:
+                cutoff = time.monotonic() - 35
+                self._seen_message_ids = {key: seen for key, seen in self._seen_message_ids.items() if seen >= cutoff}
+        return message
 
     def _send_udp(self, message: dict, target_ip: str):
         if self._protocol and self._protocol.transport:
-            data = json.dumps(message).encode("utf-8")
-            self._protocol.transport.sendto(data, (target_ip, self.udp_port))
+            data = self._encode_udp(message)
+            self._count_packet("sent", data)
+            if message.get("priority") == "SOS" and self._priority_send_socket:
+                self._priority_send_socket.sendto(data, (target_ip, self.udp_port))
+            else:
+                self._protocol.transport.sendto(data, (target_ip, self.udp_port))
 
     def get_node_load(self) -> float:
         """Mengambil nilai beban komputasi node saat ini (0.0 - 100.0)."""
@@ -216,10 +313,11 @@ class Mesh:
         except Exception as e:
             raw_output = str(e)
 
-        avg_tq = int(sum(tq_values) / len(tq_values)) if tq_values else 220
+        avg_tq = int(sum(tq_values) / len(tq_values)) if tq_values else None
         return {
             "neighbor_count": len(tq_values),
             "avg_tq": avg_tq,
+            "quality_state": "measured" if tq_values else "unknown",
             "raw_table": raw_output.strip(),
         }
 
@@ -240,7 +338,7 @@ class Mesh:
             if host.is_alive:
                 rtt = round(host.avg_rtt, 2)
                 loss = round(host.packet_loss, 2)
-                tq = max(50, int(bat_info["avg_tq"] * (1.0 - loss * 0.5)))
+                tq = max(50, int((bat_info["avg_tq"] or 50) * (1.0 - loss * 0.5)))
                 return {"rtt_ms": rtt, "packet_loss": loss, "tq": tq}
         except Exception:
             pass
@@ -323,7 +421,8 @@ class Mesh:
             extra=extra_metrics,
         )
 
-        proposal = {"type": "PROPOSE", "task_id": task_id, "auction_id": auction_id, **asdict(metrics)}
+        proposal = {"type": "PROPOSE", "task_id": task_id, "auction_id": auction_id,
+                    "priority": cfp.get("priority"), **asdict(metrics)}
         self._send_udp(proposal, coordinator_ip)
 
     def _handle_propose(self, proposal: dict, addr: tuple[str, int]):
@@ -375,6 +474,7 @@ class Mesh:
         if coordinator_ip != addr[0] or not isinstance(task, dict) or task.get("task_id") != task_id:
             return
         try:
+            validate_task(task)
             fingerprint = self._task_fingerprint(task)
         except (TypeError, ValueError):
             return
@@ -414,6 +514,7 @@ class Mesh:
             "executor_ip": self.mesh_ip,
             "coordinator_id": coordinator_id,
             "output": output,
+            "priority": task.get("priority"),
         }
         self._send_udp(result_msg, coordinator_ip)
 
@@ -452,6 +553,9 @@ class Mesh:
             "completed_tasks": self.completed_tasks,
             "priority_profiles": {k: asdict(v) for k, v in self.priority_profiles.items()},
             "batman_originators": bat_info["raw_table"],
+            "mesh_quality_state": bat_info["quality_state"],
+            "healthy_peers": sorted(node for node, seen in self._peer_last_seen.items() if time.monotonic() - seen <= 3.0),
+            "signaling_overhead": {"packets": dict(self._packet_counts), "bytes": dict(self._byte_counts)},
         }
 
     async def distribute_task(self, task: Dict[str, Any]) -> Dict[str, Any]:
@@ -532,6 +636,7 @@ class Mesh:
                 "coordinator_id": self.node_id,
                 "coordinator_ip": self.mesh_ip,
                 "qos_score": candidate["qos_score"],
+                "priority": priority,
                 "task": task,
             }
             result_msg = None

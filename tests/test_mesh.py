@@ -16,7 +16,7 @@ if importlib.util.find_spec("icmplib") is None:
 else:
     import icmplib
 with patch.dict(sys.modules, stubs):
-    from agent.mesh import Mesh
+    from agent.mesh import Mesh, QoSWeights
 
 
 def make_mesh(**kwargs):
@@ -41,6 +41,27 @@ def proposal(auction_id="auction-a", task_id="task-a", bidder_id="node2", bidder
 
 
 class MessageValidationTests(unittest.IsolatedAsyncioTestCase):
+    async def test_invalid_weights_and_unknown_tq_are_not_treated_as_healthy(self):
+        with self.assertRaisesRegex(ValueError, "positive sum"):
+            QoSWeights(0, 0, 0).normalized()
+        with self.assertRaisesRegex(ValueError, "finite"):
+            QoSWeights(float("nan"), 1, 1).normalized()
+        mesh = make_mesh()
+        with patch("subprocess.check_output", side_effect=FileNotFoundError):
+            quality = mesh.get_mesh_originators()
+        self.assertEqual(quality["quality_state"], "unknown")
+        self.assertIsNone(quality["avg_tq"])
+
+    async def test_signed_message_rejects_tampering_and_replay(self):
+        mesh = make_mesh(auth_key=b"lab-test-key")
+        data = mesh._encode_udp({"type": "HEARTBEAT", "node_id": "node1", "mesh_ip": "10.10.0.1"})
+        self.assertEqual(mesh._decode_udp(data)["type"], "HEARTBEAT")
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            mesh._decode_udp(data)
+        altered = data.replace(b"node1", b"node2")
+        with self.assertRaisesRegex(ValueError, "signature"):
+            mesh._decode_udp(altered)
+
     async def test_proposals_are_correlated_validated_and_deduplicated(self):
         mesh = make_mesh()
         mesh._pending_auctions["auction-a"] = {}

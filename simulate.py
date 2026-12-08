@@ -6,6 +6,7 @@ sebelum dan sesudah partisi jaringan.
 
 import json
 import math
+import os
 import subprocess
 import time
 import uuid
@@ -34,7 +35,8 @@ def describe_error(exc: Exception) -> str:
 
 def docker_exec(node: str, cmd: list[str], timeout_s: int = 20) -> str:
     """Menjalankan perintah di dalam container node tertentu."""
-    full_cmd = ["docker", "exec", f"{LAB_PREFIX}-{node}"] + cmd
+    docker_cmd = ["sudo", "docker"] if os.getenv("EDGE_DOCKER_SUDO") == "1" else ["docker"]
+    full_cmd = docker_cmd + ["exec", f"{LAB_PREFIX}-{node}"] + cmd
     return subprocess.check_output(full_cmd, stderr=subprocess.STDOUT, text=True, timeout=timeout_s)
 
 

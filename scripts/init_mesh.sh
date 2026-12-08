@@ -42,6 +42,16 @@ ip addr flush dev bat0
 ip addr add "${MESH_IP}/24" broadcast 10.10.0.255 dev bat0
 ip link set dev bat0 up
 
+# Classify emergency UDP traffic on the mesh interface before BATMAN forwarding.
+# Default traffic uses the lowest PRIO band; alert and encoded voice use band 0.
+tc qdisc replace dev bat0 root handle 1: prio bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+# EF DSCP includes SOS CNP datagrams and the emergency service sockets.
+tc filter add dev bat0 protocol ip parent 1: prio 1 u32 match ip tos 0xb8 0xfc flowid 1:1
+for port in 10000 10001; do
+    tc filter add dev bat0 protocol ip parent 1: prio 1 u32 \
+        match ip protocol 17 0xff match ip dport "$port" 0xffff flowid 1:1
+done
+
 echo "[${NODE_ID}] Starting Edge Application & Mesh CNP Agent on ${MESH_IP}:8000..."
 nohup python3 -m uvicorn agent.main:app --host 0.0.0.0 --port 8000 > /var/log/edge_agent.log 2>&1 &
 agent_pid=$!

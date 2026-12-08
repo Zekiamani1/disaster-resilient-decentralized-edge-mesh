@@ -12,8 +12,9 @@ from pathlib import Path
 
 from simulate import NODES, describe_error, docker_exec, probe_mesh_state, probe_nodes, validate_task_response, wait_for_condition
 
-MODES = ("cnp", "greedy_local", "centralized_k3s")
+MODES = ("cnp", "greedy_local", "plain_batman", "centralized_k3s")
 CENTRAL_URL = "http://k3d-edge-baseline-server-0:8000"
+BATMAN_SERVICE_NODE = "node5"
 
 
 def validate_response(mode: str, response: dict, task: dict, source: str) -> str:
@@ -33,7 +34,7 @@ def validate_response(mode: str, response: dict, task: dict, source: str) -> str
     if execution.get("task_id") != task["task_id"] or execution.get("priority") != task["priority"]:
         raise ValueError("task identity mismatch")
     executor = execution.get("assigned_node")
-    if executor not in NODES or (mode == "greedy_local" and executor != source):
+    if executor not in NODES or (mode == "greedy_local" and executor != source) or (mode == "plain_batman" and executor != BATMAN_SERVICE_NODE):
         raise ValueError("executor identity mismatch")
     output = execution.get("output")
     if not isinstance(output, dict) or output.get("status") != "COMPLETED":
@@ -48,11 +49,13 @@ def submit(mode: str, source: str, task: dict, central_url: str) -> dict:
         url = "http://127.0.0.1:8000/submit_task"
     elif mode == "greedy_local":
         url = "http://127.0.0.1:8000/baseline/execute_local"
+    elif mode == "plain_batman":
+        url = "http://10.10.0.5:8000/baseline/execute_local"
     else:
         url = f"{central_url}/submit_task"
         task = {**task, "source_node": source}
     raw = docker_exec(source, [
-        "curl", "-sS", "--fail-with-body", "--max-time", "25",
+        "curl", "--noproxy", "*", "-sS", "--fail-with-body", "--max-time", "25",
         "-H", "Content-Type: application/json", "-d", json.dumps(task), url,
     ], timeout_s=30)
     return json.loads(raw)
@@ -131,14 +134,22 @@ def main() -> None:
                  "payload": f"synthetic event {index}", "complexity": args.complexity}
                 for index in range(1, args.tasks_per_phase + 1)]
 
+    if "centralized_k3s" in modes:
+        try:
+            raw = docker_exec("node1", ["curl", "-fsS", "--max-time", "3", f"{args.central_url}/health"], 5)
+            health = json.loads(raw)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            parser.error(
+                "centralized K3s master is unavailable; install k3d and run "
+                "'bash scripts/deploy_k3s_baseline.sh', or select "
+                "'--modes cnp greedy_local plain_batman'"
+            )
+        if not isinstance(health, dict) or health.get("baseline") != "centralized_k3s" or not health.get("gateway_configured"):
+            parser.error("centralized K3s master is not ready; check 'bash scripts/deploy_k3s_baseline.sh'")
+
     subprocess.run(["bash", "scripts/partition.sh", "heal"], check=True)
     wait_for_condition("all nine node APIs and bat0", probe_nodes)
     wait_for_condition("unified mesh", lambda: probe_mesh_state(False))
-    if "centralized_k3s" in modes:
-        raw = docker_exec("node1", ["curl", "-fsS", "--max-time", "3", f"{args.central_url}/health"], 5)
-        health = json.loads(raw)
-        if health.get("baseline") != "centralized_k3s" or not health.get("gateway_configured"):
-            raise RuntimeError("centralized K3s master is not ready")
 
     records = run_phase("unified", run_id, workload, modes, args.central_url)
     try:
@@ -160,6 +171,7 @@ def main() -> None:
                      "seed": args.seed, "complexity_s": args.complexity,
                      "tasks_per_phase_per_mode": args.tasks_per_phase,
                      "modes": modes, "central_url": args.central_url,
+                     "plain_batman_service_node": BATMAN_SERVICE_NODE,
                      "note": "synthetic workload; host-observed latency includes docker exec and HTTP"},
         "workload": workload, "summary": summarize(records), "records": records,
     }

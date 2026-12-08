@@ -8,6 +8,10 @@ topology:
       - NET_ADMIN
       - SYS_ADMIN
       - NET_RAW
+    env:
+      MESH_AUTH_KEY: "${MESH_AUTH_KEY:-}"
+      CNP_AUCTION_TIMEOUT: "${CNP_AUCTION_TIMEOUT:-0.35}"
+      CNP_EXECUTION_TIMEOUT: "${CNP_EXECUTION_TIMEOUT:-2.0}"
 
   nodes:
     node1:

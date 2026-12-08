@@ -1,5 +1,3 @@
-"""Central scheduling baseline hosted as a single K3s workload."""
-
 import asyncio
 import json
 import os
@@ -11,6 +9,7 @@ from typing import Any, Dict, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from baseline.policy import NODES, choose_executor
+from agent.validation import validate_task
 
 
 GATEWAY_URL = os.getenv("GATEWAY_URL", "").rstrip("/")
@@ -53,6 +52,10 @@ async def submit_task(req: CentralTask):
         raise HTTPException(status_code=503, detail="GATEWAY_URL is not configured")
     if req.source_node not in NODES:
         raise HTTPException(status_code=422, detail="unknown source node")
+    try:
+        task = validate_task(req.dict(exclude_none=True, exclude={"source_node"}))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     started = time.monotonic()
     try:
         source_status = await relay(req.source_node, "status")
@@ -71,7 +74,6 @@ async def submit_task(req: CentralTask):
     except ValueError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     decision_ms = round((time.monotonic() - started) * 1000, 2)
-    task = req.dict(exclude_none=True, exclude={"source_node"})
     try:
         execution = await relay(winner["node_id"], "execute", task)
     except (OSError, ValueError, urllib.error.HTTPError) as exc:

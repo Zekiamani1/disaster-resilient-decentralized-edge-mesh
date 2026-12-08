@@ -32,6 +32,15 @@ class BaselineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disagree"):
             validate_response("centralized_k3s", response, task, "node1")
 
+    def test_plain_batman_requires_fixed_service_node(self):
+        task = {"task_id": "t1", "priority": "SOS"}
+        response = {"task_id": "t1", "priority": "SOS", "assigned_node": "node5",
+                    "output": {"status": "COMPLETED"}}
+        self.assertEqual(validate_response("plain_batman", response, task, "node1"), "node5")
+        response["assigned_node"] = "node2"
+        with self.assertRaisesRegex(ValueError, "executor identity mismatch"):
+            validate_response("plain_batman", response, task, "node1")
+
     def test_failed_tasks_count_in_completion_denominator(self):
         records = [
             {"phase": "partitioned", "mode": "centralized_k3s", "success": True, "observed_latency_ms": 100},
