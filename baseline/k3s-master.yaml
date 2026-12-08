@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-master
+  labels:
+    app: edge-master
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edge-master
+  template:
+    metadata:
+      labels:
+        app: edge-master
+    spec:
+      hostNetwork: true
+      containers:
+        - name: master
+          image: edge-mesh-poc:latest
+          imagePullPolicy: Never
+          command: ["python3", "-m", "uvicorn", "baseline.central_master:app"]
+          args: ["--host", "0.0.0.0", "--port", "8000"]
+          env:
+            - name: GATEWAY_URL
+              value: "__GATEWAY_URL__"
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi

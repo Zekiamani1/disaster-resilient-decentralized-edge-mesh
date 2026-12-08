@@ -21,6 +21,7 @@ RUN pip install --no-cache-dir \
 
 WORKDIR /app
 COPY agent/ /app/agent/
+COPY baseline/ /app/baseline/
 COPY scripts/ /app/scripts/
 RUN chmod +x /app/scripts/*.sh
 
