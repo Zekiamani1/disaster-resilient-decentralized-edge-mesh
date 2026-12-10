@@ -8,11 +8,16 @@ topology:
       - NET_ADMIN
       - SYS_ADMIN
       - NET_RAW
+    env:
+      MESH_AUTH_KEY: "${MESH_AUTH_KEY:-}"
+      CNP_AUCTION_TIMEOUT: "${CNP_AUCTION_TIMEOUT:-0.35}"
+      CNP_EXECUTION_TIMEOUT: "${CNP_EXECUTION_TIMEOUT:-2.0}"
 
   nodes:
     node1:
       env:
         NODE_ID: node1
+        BASELINE_GATEWAY: "1"
         MESH_IP: 10.10.0.1
         BASE_CPU_LOAD: "45.0"
         NETEM_DELAY: "10ms"
@@ -65,14 +70,64 @@ topology:
       exec:
         - /app/scripts/init_mesh.sh
 
+    node6:
+      env:
+        NODE_ID: node6
+        MESH_IP: 10.10.0.6
+        BASE_CPU_LOAD: "18.0"
+        NETEM_DELAY: "14ms"
+        NETEM_JITTER: "4ms"
+        NETEM_LOSS: "2%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node7:
+      env:
+        NODE_ID: node7
+        MESH_IP: 10.10.0.7
+        BASE_CPU_LOAD: "32.0"
+        NETEM_DELAY: "9ms"
+        NETEM_JITTER: "3ms"
+        NETEM_LOSS: "2%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node8:
+      env:
+        NODE_ID: node8
+        MESH_IP: 10.10.0.8
+        BASE_CPU_LOAD: "20.0"
+        NETEM_DELAY: "16ms"
+        NETEM_JITTER: "4ms"
+        NETEM_LOSS: "3%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
+    node9:
+      env:
+        NODE_ID: node9
+        MESH_IP: 10.10.0.9
+        BASE_CPU_LOAD: "12.0"
+        NETEM_DELAY: "7ms"
+        NETEM_JITTER: "2ms"
+        NETEM_LOSS: "1%"
+      exec:
+        - /app/scripts/init_mesh.sh
+
   links:
-    # Intra-Cluster 1 (node1, node2, node3)
+    # Intra-Cluster 1 (node1, node2, node3, node6, node7)
     - endpoints: ["node1:eth1", "node2:eth1"]
     - endpoints: ["node2:eth2", "node3:eth1"]
     - endpoints: ["node1:eth2", "node3:eth2"]
+    - endpoints: ["node3:eth4", "node6:eth1"]
+    - endpoints: ["node6:eth2", "node7:eth1"]
+    - endpoints: ["node7:eth2", "node1:eth3"]
 
-    # Intra-Cluster 2 (node4, node5)
+    # Intra-Cluster 2 (node4, node5, node8, node9)
     - endpoints: ["node4:eth1", "node5:eth1"]
+    - endpoints: ["node5:eth3", "node8:eth1"]
+    - endpoints: ["node8:eth2", "node9:eth1"]
+    - endpoints: ["node9:eth2", "node4:eth3"]
 
     # Inter-Cluster Bridge Links (torn down during partition simulation)
     - endpoints: ["node2:eth3", "node4:eth2"]

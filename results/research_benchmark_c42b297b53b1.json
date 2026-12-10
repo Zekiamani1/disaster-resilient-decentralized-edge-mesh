@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "run_id": "c42b297b53b1",
+    "timestamp_utc": "2026-12-08T18:41:18.203580+00:00",
+    "git_commit": "e392816a920462de9a0d8aa71abe3eae39812a44",
+    "host_kernel": "7.3.7-arch1-1",
+    "topology": "topology.clab.yml",
+    "git_dirty": true,
+    "topology_sha256": "408b039ac10e2b58f7a606f0b858c126388618847b8c9070b7d97572c7dae0d6",
+    "node_count": 9,
+    "seed": 20,
+    "repeats": 2,
+    "tasks_per_case_per_mode": 12,
+    "complexity_s": 0.1,
+    "voice_packets_per_case_mode": 100,
+    "alerts_per_case_mode": 1,
+    "scenarios": [
+      "split"
+    ],
+    "loss_pct": [
+      25.0
+    ],
+    "modes": [
+      "cnp",
+      "greedy_local",
+      "plain_batman",
+      "centralized_k3s"
+    ],
+    "traffic_mix": "2:1 SOS:STATUS_UPDATE; sources node1/node4; fixed seed",
+    "latency_definition": "host-observed docker exec + HTTP + execution; successes only",
+    "p99_definition": "nearest-rank percentile of successful SOS task latency, >=100 samples",
+    "overhead_definition": "application UDP sent bytes/packets and BATMAN mgmt_tx counters summed across nine agents; BATMAN includes background control traffic",
+    "node_netem_profiles": {
+      "node1": {
+        "NETEM_JITTER": "3ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "10ms"
+      },
+      "node2": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "8ms"
+      },
+      "node3": {
+        "NETEM_JITTER": "5ms",
+        "NETEM_LOSS": "5%",
+        "NETEM_DELAY": "20ms"
+      },
+      "node4": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "3%",
+        "NETEM_DELAY": "12ms"
+      },
+      "node5": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "6ms"
+      },
+      "node6": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "14ms"
+      },
+      "node7": {
+        "NETEM_JITTER": "3ms",
+        "NETEM_LOSS": "2%",
+        "NETEM_DELAY": "9ms"
+      },
+      "node8": {
+        "NETEM_JITTER": "4ms",
+        "NETEM_LOSS": "3%",
+        "NETEM_DELAY": "16ms"
+      },
+      "node9": {
+        "NETEM_JITTER": "2ms",
+        "NETEM_LOSS": "1%",
+        "NETEM_DELAY": "7ms"
+      }
+    }
+  },
+  "cases": [],
+  "aggregate": {},
+  "error": "RuntimeError: split at 25% loss not ready after 90s: node1->node2 expected up; node1->node3 expected up; node4->node9 expected up"
+}

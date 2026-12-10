@@ -1,0 +1,1886 @@
+{
+  "phase1_unified": [
+    {
+      "task_id": "63d2f517fa68-U-T01",
+      "auction_id": "5f0ca40f10c844efb298ba24de75a05c",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.62,
+      "consensus_ms": 351.1,
+      "e2e_latency_ms": 602.5,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node7",
+        "node3",
+        "node4",
+        "node5",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.62,
+          "rtt_ms": 2.0,
+          "cpu_load": 45.59,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 73.28,
+          "rtt_ms": 17.05,
+          "cpu_load": 10.59,
+          "tq": 154
+        },
+        {
+          "node": "node7",
+          "qos_score": 63.0,
+          "rtt_ms": 22.25,
+          "cpu_load": 32.57,
+          "tq": 135
+        },
+        {
+          "node": "node3",
+          "qos_score": 61.04,
+          "rtt_ms": 32.37,
+          "cpu_load": 25.59,
+          "tq": 157
+        },
+        {
+          "node": "node4",
+          "qos_score": 50.62,
+          "rtt_ms": 38.92,
+          "cpu_load": 40.57,
+          "tq": 133
+        },
+        {
+          "node": "node5",
+          "qos_score": 40.5,
+          "rtt_ms": 67.11,
+          "cpu_load": 8.57,
+          "tq": 142
+        },
+        {
+          "node": "node8",
+          "qos_score": 33.73,
+          "rtt_ms": 86.5,
+          "cpu_load": 20.57,
+          "tq": 130
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T01",
+        "auction_id": "5f0ca40f10c844efb298ba24de75a05c",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.55
+        },
+        "priority": "SOS",
+        "message_id": "369eab14017b4b12a7ec0442760d2a04",
+        "sent_at": 1796750527.9745305
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T02",
+      "auction_id": "2cf8d6e3e4a94515bd3e8c13018aceeb",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 90.45,
+      "consensus_ms": 351.67,
+      "e2e_latency_ms": 603.1,
+      "reachable_bidders": [
+        "node4",
+        "node2",
+        "node5",
+        "node9",
+        "node1",
+        "node8",
+        "node7",
+        "node3"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 90.45,
+          "rtt_ms": 2.0,
+          "cpu_load": 41.44,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 72.43,
+          "rtt_ms": 18.54,
+          "cpu_load": 11.5,
+          "tq": 156
+        },
+        {
+          "node": "node5",
+          "qos_score": 71.95,
+          "rtt_ms": 17.29,
+          "cpu_load": 9.62,
+          "tq": 144
+        },
+        {
+          "node": "node9",
+          "qos_score": 56.02,
+          "rtt_ms": 21.1,
+          "cpu_load": 13.44,
+          "tq": 102
+        },
+        {
+          "node": "node1",
+          "qos_score": 49.93,
+          "rtt_ms": 38.8,
+          "cpu_load": 57.43,
+          "tq": 152
+        },
+        {
+          "node": "node8",
+          "qos_score": 49.2,
+          "rtt_ms": 47.19,
+          "cpu_load": 21.65,
+          "tq": 133
+        },
+        {
+          "node": "node7",
+          "qos_score": 38.27,
+          "rtt_ms": 61.87,
+          "cpu_load": 33.47,
+          "tq": 138
+        },
+        {
+          "node": "node3",
+          "qos_score": 38.17,
+          "rtt_ms": 72.09,
+          "cpu_load": 26.52,
+          "tq": 171
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T02",
+        "auction_id": "2cf8d6e3e4a94515bd3e8c13018aceeb",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 250.48
+        },
+        "priority": "SOS",
+        "message_id": "c2ed78e4906041c6af3c653bd9ab3174",
+        "sent_at": 1796750528.7917955
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T03",
+      "auction_id": "8b2dc7d7169b4fa7b1aad91ed8576e7d",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node1",
+      "assigned_node": "node2",
+      "winning_qos_score": 81.71,
+      "consensus_ms": 350.26,
+      "e2e_latency_ms": 624.56,
+      "reachable_bidders": [
+        "node2",
+        "node5",
+        "node9",
+        "node6",
+        "node1",
+        "node7",
+        "node4"
+      ],
+      "bids_detail": [
+        {
+          "node": "node2",
+          "qos_score": 81.71,
+          "rtt_ms": 18.57,
+          "cpu_load": 10.55,
+          "tq": 159
+        },
+        {
+          "node": "node5",
+          "qos_score": 73.14,
+          "rtt_ms": 60.69,
+          "cpu_load": 8.57,
+          "tq": 146
+        },
+        {
+          "node": "node9",
+          "qos_score": 69.93,
+          "rtt_ms": 60.94,
+          "cpu_load": 12.46,
+          "tq": 138
+        },
+        {
+          "node": "node6",
+          "qos_score": 69.75,
+          "rtt_ms": 41.2,
+          "cpu_load": 18.5,
+          "tq": 133
+        },
+        {
+          "node": "node1",
+          "qos_score": 66.24,
+          "rtt_ms": 2.0,
+          "cpu_load": 51.29,
+          "tq": 255
+        },
+        {
+          "node": "node7",
+          "qos_score": 66.1,
+          "rtt_ms": 18.71,
+          "cpu_load": 32.47,
+          "tq": 142
+        },
+        {
+          "node": "node4",
+          "qos_score": 49.26,
+          "rtt_ms": 36.49,
+          "cpu_load": 52.03,
+          "tq": 137
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T03",
+        "auction_id": "8b2dc7d7169b4fa7b1aad91ed8576e7d",
+        "executed_by": "node2",
+        "executor_ip": "10.10.0.2",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node1",
+          "exec_duration_ms": 251.26
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "195ef5b364c84d58aed10961b0339da0",
+        "sent_at": 1796750529.6122108
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T04",
+      "auction_id": "a5f3f8e40bed4bc78a967c904035019c",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 89.3,
+      "consensus_ms": 350.99,
+      "e2e_latency_ms": 602.75,
+      "reachable_bidders": [
+        "node4",
+        "node5",
+        "node2",
+        "node9",
+        "node8",
+        "node1",
+        "node7"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 89.3,
+          "rtt_ms": 2.0,
+          "cpu_load": 47.18,
+          "tq": 255
+        },
+        {
+          "node": "node5",
+          "qos_score": 71.59,
+          "rtt_ms": 18.45,
+          "cpu_load": 9.81,
+          "tq": 147
+        },
+        {
+          "node": "node2",
+          "qos_score": 70.06,
+          "rtt_ms": 19.24,
+          "cpu_load": 23.19,
+          "tq": 159
+        },
+        {
+          "node": "node9",
+          "qos_score": 53.84,
+          "rtt_ms": 24.61,
+          "cpu_load": 13.98,
+          "tq": 104
+        },
+        {
+          "node": "node8",
+          "qos_score": 52.59,
+          "rtt_ms": 42.54,
+          "cpu_load": 22.07,
+          "tq": 137
+        },
+        {
+          "node": "node1",
+          "qos_score": 51.31,
+          "rtt_ms": 40.93,
+          "cpu_load": 46.56,
+          "tq": 156
+        },
+        {
+          "node": "node7",
+          "qos_score": 39.12,
+          "rtt_ms": 61.33,
+          "cpu_load": 33.68,
+          "tq": 142
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T04",
+        "auction_id": "a5f3f8e40bed4bc78a967c904035019c",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 251.02
+        },
+        "priority": "SOS",
+        "message_id": "585393e0351543bda3f5c2cdcde3fb20",
+        "sent_at": 1796750530.4312906
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T05",
+      "auction_id": "26984b102df44a359abde6be872e2e6d",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.22,
+      "consensus_ms": 351.45,
+      "e2e_latency_ms": 604.38,
+      "reachable_bidders": [
+        "node1",
+        "node3",
+        "node7",
+        "node2",
+        "node5",
+        "node4",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.22,
+          "rtt_ms": 2.0,
+          "cpu_load": 47.61,
+          "tq": 255
+        },
+        {
+          "node": "node3",
+          "qos_score": 66.86,
+          "rtt_ms": 26.81,
+          "cpu_load": 27.71,
+          "tq": 177
+        },
+        {
+          "node": "node7",
+          "qos_score": 66.53,
+          "rtt_ms": 18.14,
+          "cpu_load": 34.72,
+          "tq": 145
+        },
+        {
+          "node": "node2",
+          "qos_score": 58.44,
+          "rtt_ms": 18.63,
+          "cpu_load": 15.65,
+          "tq": 121
+        },
+        {
+          "node": "node5",
+          "qos_score": 49.47,
+          "rtt_ms": 53.55,
+          "cpu_load": 10.56,
+          "tq": 148
+        },
+        {
+          "node": "node4",
+          "qos_score": 48.91,
+          "rtt_ms": 37.12,
+          "cpu_load": 59.59,
+          "tq": 140
+        },
+        {
+          "node": "node8",
+          "qos_score": 34.56,
+          "rtt_ms": 85.08,
+          "cpu_load": 22.58,
+          "tq": 139
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T05",
+        "auction_id": "26984b102df44a359abde6be872e2e6d",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 252.19
+        },
+        "priority": "SOS",
+        "message_id": "e892b4ff0a534ed5bd121cabbe410fa2",
+        "sent_at": 1796750531.2476993
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T06",
+      "auction_id": "5a09cf7aa1ab46eeac9ff2815d2f74cf",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node4",
+      "assigned_node": "node2",
+      "winning_qos_score": 80.98,
+      "consensus_ms": 351.03,
+      "e2e_latency_ms": 621.09,
+      "reachable_bidders": [
+        "node2",
+        "node5",
+        "node9",
+        "node8",
+        "node4",
+        "node6",
+        "node7",
+        "node1"
+      ],
+      "bids_detail": [
+        {
+          "node": "node2",
+          "qos_score": 80.98,
+          "rtt_ms": 19.73,
+          "cpu_load": 11.9,
+          "tq": 164
+        },
+        {
+          "node": "node5",
+          "qos_score": 80.67,
+          "rtt_ms": 22.22,
+          "cpu_load": 9.89,
+          "tq": 150
+        },
+        {
+          "node": "node9",
+          "qos_score": 77.75,
+          "rtt_ms": 18.85,
+          "cpu_load": 13.9,
+          "tq": 137
+        },
+        {
+          "node": "node8",
+          "qos_score": 68.93,
+          "rtt_ms": 37.32,
+          "cpu_load": 21.86,
+          "tq": 140
+        },
+        {
+          "node": "node4",
+          "qos_score": 64.82,
+          "rtt_ms": 2.0,
+          "cpu_load": 53.47,
+          "tq": 255
+        },
+        {
+          "node": "node6",
+          "qos_score": 63.09,
+          "rtt_ms": 85.43,
+          "cpu_load": 19.71,
+          "tq": 139
+        },
+        {
+          "node": "node7",
+          "qos_score": 57.57,
+          "rtt_ms": 57.2,
+          "cpu_load": 33.89,
+          "tq": 148
+        },
+        {
+          "node": "node1",
+          "qos_score": 47.21,
+          "rtt_ms": 35.72,
+          "cpu_load": 58.34,
+          "tq": 161
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T06",
+        "auction_id": "5a09cf7aa1ab46eeac9ff2815d2f74cf",
+        "executed_by": "node2",
+        "executor_ip": "10.10.0.2",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node4",
+          "exec_duration_ms": 250.77
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "8b603cc7869f4e2a97d42033897a0f94",
+        "sent_at": 1796750532.0642357
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T07",
+      "auction_id": "5109ea350a5d4d91bb8d77d39a42e4c8",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 88.37,
+      "consensus_ms": 350.44,
+      "e2e_latency_ms": 601.92,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node3",
+        "node7",
+        "node4",
+        "node6",
+        "node5",
+        "node9",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 88.37,
+          "rtt_ms": 2.0,
+          "cpu_load": 51.85,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 71.24,
+          "rtt_ms": 17.96,
+          "cpu_load": 22.72,
+          "tq": 161
+        },
+        {
+          "node": "node3",
+          "qos_score": 68.83,
+          "rtt_ms": 25.48,
+          "cpu_load": 26.16,
+          "tq": 183
+        },
+        {
+          "node": "node7",
+          "qos_score": 67.79,
+          "rtt_ms": 19.69,
+          "cpu_load": 33.12,
+          "tq": 159
+        },
+        {
+          "node": "node4",
+          "qos_score": 52.32,
+          "rtt_ms": 36.08,
+          "cpu_load": 45.12,
+          "tq": 139
+        },
+        {
+          "node": "node6",
+          "qos_score": 49.09,
+          "rtt_ms": 49.86,
+          "cpu_load": 19.26,
+          "tq": 141
+        },
+        {
+          "node": "node5",
+          "qos_score": 46.42,
+          "rtt_ms": 59.66,
+          "cpu_load": 9.29,
+          "tq": 152
+        },
+        {
+          "node": "node9",
+          "qos_score": 44.24,
+          "rtt_ms": 59.02,
+          "cpu_load": 13.26,
+          "tq": 139
+        },
+        {
+          "node": "node8",
+          "qos_score": 35.37,
+          "rtt_ms": 80.39,
+          "cpu_load": 21.29,
+          "tq": 143
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T07",
+        "auction_id": "5109ea350a5d4d91bb8d77d39a42e4c8",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.73
+        },
+        "priority": "SOS",
+        "message_id": "f5292f60638e45b4b06586fc562ef93d",
+        "sent_at": 1796750532.8778722
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T08",
+      "auction_id": "304bbb9fcb9b4a1488a72955f515facb",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 90.52,
+      "consensus_ms": 350.4,
+      "e2e_latency_ms": 602.08,
+      "reachable_bidders": [
+        "node4",
+        "node5",
+        "node3",
+        "node8",
+        "node2",
+        "node1",
+        "node7",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 90.52,
+          "rtt_ms": 2.0,
+          "cpu_load": 41.12,
+          "tq": 255
+        },
+        {
+          "node": "node5",
+          "qos_score": 72.23,
+          "rtt_ms": 19.25,
+          "cpu_load": 8.91,
+          "tq": 154
+        },
+        {
+          "node": "node3",
+          "qos_score": 56.61,
+          "rtt_ms": 45.57,
+          "cpu_load": 26.04,
+          "tq": 186
+        },
+        {
+          "node": "node8",
+          "qos_score": 56.48,
+          "rtt_ms": 38.49,
+          "cpu_load": 20.86,
+          "tq": 145
+        },
+        {
+          "node": "node2",
+          "qos_score": 56.48,
+          "rtt_ms": 22.3,
+          "cpu_load": 14.23,
+          "tq": 122
+        },
+        {
+          "node": "node1",
+          "qos_score": 51.19,
+          "rtt_ms": 38.28,
+          "cpu_load": 63.07,
+          "tq": 167
+        },
+        {
+          "node": "node7",
+          "qos_score": 43.45,
+          "rtt_ms": 58.79,
+          "cpu_load": 33.05,
+          "tq": 161
+        },
+        {
+          "node": "node6",
+          "qos_score": 35.71,
+          "rtt_ms": 83.16,
+          "cpu_load": 18.91,
+          "tq": 142
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T08",
+        "auction_id": "304bbb9fcb9b4a1488a72955f515facb",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 251.07
+        },
+        "priority": "SOS",
+        "message_id": "a6d3edd9d186482696489f4befa8a869",
+        "sent_at": 1796750533.6845047
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T09",
+      "auction_id": "4c00aebe80004700ae5785aab75fd611",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node1",
+      "assigned_node": "node2",
+      "winning_qos_score": 81.67,
+      "consensus_ms": 351.31,
+      "e2e_latency_ms": 621.22,
+      "reachable_bidders": [
+        "node2",
+        "node5",
+        "node3",
+        "node9",
+        "node6",
+        "node7",
+        "node8",
+        "node1",
+        "node4"
+      ],
+      "bids_detail": [
+        {
+          "node": "node2",
+          "qos_score": 81.67,
+          "rtt_ms": 19.95,
+          "cpu_load": 10.77,
+          "tq": 164
+        },
+        {
+          "node": "node5",
+          "qos_score": 76.08,
+          "rtt_ms": 49.83,
+          "cpu_load": 8.75,
+          "tq": 156
+        },
+        {
+          "node": "node3",
+          "qos_score": 71.83,
+          "rtt_ms": 28.91,
+          "cpu_load": 25.8,
+          "tq": 187
+        },
+        {
+          "node": "node9",
+          "qos_score": 71.11,
+          "rtt_ms": 55.83,
+          "cpu_load": 12.77,
+          "tq": 142
+        },
+        {
+          "node": "node6",
+          "qos_score": 67.27,
+          "rtt_ms": 56.0,
+          "cpu_load": 18.75,
+          "tq": 143
+        },
+        {
+          "node": "node7",
+          "qos_score": 67.1,
+          "rtt_ms": 20.45,
+          "cpu_load": 32.78,
+          "tq": 162
+        },
+        {
+          "node": "node8",
+          "qos_score": 62.35,
+          "rtt_ms": 78.33,
+          "cpu_load": 20.73,
+          "tq": 138
+        },
+        {
+          "node": "node1",
+          "qos_score": 62.24,
+          "rtt_ms": 2.0,
+          "cpu_load": 57.44,
+          "tq": 255
+        },
+        {
+          "node": "node4",
+          "qos_score": 50.05,
+          "rtt_ms": 36.59,
+          "cpu_load": 51.99,
+          "tq": 147
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T09",
+        "auction_id": "4c00aebe80004700ae5785aab75fd611",
+        "executed_by": "node2",
+        "executor_ip": "10.10.0.2",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node1",
+          "exec_duration_ms": 251.21
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "bc8004b012e34e97a0f9f3ad0e8b5387",
+        "sent_at": 1796750534.5038948
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T10",
+      "auction_id": "3b3783edb5e04a9cab9d6e76a53ef595",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 89.45,
+      "consensus_ms": 351.84,
+      "e2e_latency_ms": 603.63,
+      "reachable_bidders": [
+        "node4",
+        "node5",
+        "node2",
+        "node9",
+        "node3",
+        "node7",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 89.45,
+          "rtt_ms": 2.0,
+          "cpu_load": 46.44,
+          "tq": 255
+        },
+        {
+          "node": "node5",
+          "qos_score": 72.8,
+          "rtt_ms": 19.48,
+          "cpu_load": 8.77,
+          "tq": 159
+        },
+        {
+          "node": "node2",
+          "qos_score": 70.33,
+          "rtt_ms": 20.64,
+          "cpu_load": 22.24,
+          "tq": 166
+        },
+        {
+          "node": "node9",
+          "qos_score": 55.75,
+          "rtt_ms": 22.31,
+          "cpu_load": 12.69,
+          "tq": 107
+        },
+        {
+          "node": "node3",
+          "qos_score": 53.57,
+          "rtt_ms": 51.16,
+          "cpu_load": 25.7,
+          "tq": 189
+        },
+        {
+          "node": "node7",
+          "qos_score": 44.78,
+          "rtt_ms": 57.45,
+          "cpu_load": 32.7,
+          "tq": 164
+        },
+        {
+          "node": "node6",
+          "qos_score": 36.16,
+          "rtt_ms": 87.27,
+          "cpu_load": 18.7,
+          "tq": 145
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T10",
+        "auction_id": "3b3783edb5e04a9cab9d6e76a53ef595",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 251.12
+        },
+        "priority": "SOS",
+        "message_id": "0d7b2e24cf504a4fbd4ab8c70d06d681",
+        "sent_at": 1796750535.3211794
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T11",
+      "auction_id": "fcafcfb1ba0f4f8c8a051a0c767e1d3a",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.6,
+      "consensus_ms": 350.45,
+      "e2e_latency_ms": 601.88,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node7",
+        "node6",
+        "node5"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.6,
+          "rtt_ms": 2.0,
+          "cpu_load": 45.72,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 72.62,
+          "rtt_ms": 19.51,
+          "cpu_load": 15.74,
+          "tq": 168
+        },
+        {
+          "node": "node7",
+          "qos_score": 69.92,
+          "rtt_ms": 18.2,
+          "cpu_load": 32.7,
+          "tq": 167
+        },
+        {
+          "node": "node6",
+          "qos_score": 46.97,
+          "rtt_ms": 54.91,
+          "cpu_load": 18.75,
+          "tq": 148
+        },
+        {
+          "node": "node5",
+          "qos_score": 44.5,
+          "rtt_ms": 64.85,
+          "cpu_load": 8.72,
+          "tq": 161
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T11",
+        "auction_id": "fcafcfb1ba0f4f8c8a051a0c767e1d3a",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.68
+        },
+        "priority": "SOS",
+        "message_id": "115a65569c9b468e9126f48ba540966a",
+        "sent_at": 1796750536.128021
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-U-T12",
+      "auction_id": "d5223198d11042f2b67705fc0584b056",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node4",
+      "assigned_node": "node5",
+      "winning_qos_score": 83.45,
+      "consensus_ms": 350.77,
+      "e2e_latency_ms": 621.21,
+      "reachable_bidders": [
+        "node5",
+        "node2",
+        "node9",
+        "node8",
+        "node3",
+        "node4",
+        "node6",
+        "node1"
+      ],
+      "bids_detail": [
+        {
+          "node": "node5",
+          "qos_score": 83.45,
+          "rtt_ms": 16.83,
+          "cpu_load": 9.04,
+          "tq": 164
+        },
+        {
+          "node": "node2",
+          "qos_score": 81.97,
+          "rtt_ms": 19.9,
+          "cpu_load": 11.05,
+          "tq": 170
+        },
+        {
+          "node": "node9",
+          "qos_score": 79.55,
+          "rtt_ms": 19.55,
+          "cpu_load": 13.08,
+          "tq": 155
+        },
+        {
+          "node": "node8",
+          "qos_score": 69.07,
+          "rtt_ms": 41.11,
+          "cpu_load": 20.91,
+          "tq": 144
+        },
+        {
+          "node": "node3",
+          "qos_score": 66.97,
+          "rtt_ms": 51.42,
+          "cpu_load": 25.99,
+          "tq": 187
+        },
+        {
+          "node": "node4",
+          "qos_score": 65.25,
+          "rtt_ms": 2.0,
+          "cpu_load": 52.81,
+          "tq": 255
+        },
+        {
+          "node": "node6",
+          "qos_score": 64.43,
+          "rtt_ms": 85.33,
+          "cpu_load": 18.98,
+          "tq": 150
+        },
+        {
+          "node": "node1",
+          "qos_score": 47.58,
+          "rtt_ms": 42.93,
+          "cpu_load": 57.13,
+          "tq": 175
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-U-T12",
+        "auction_id": "d5223198d11042f2b67705fc0584b056",
+        "executed_by": "node5",
+        "executor_ip": "10.10.0.5",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node4",
+          "exec_duration_ms": 251.9
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "190643fdfd544381a25031bd019e2686",
+        "sent_at": 1796750536.9492679
+      },
+      "success": true
+    }
+  ],
+  "phase2_partitioned": [
+    {
+      "task_id": "63d2f517fa68-P-T01",
+      "auction_id": "2d836f29c032439aa90482738ca406dc",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.51,
+      "consensus_ms": 350.57,
+      "e2e_latency_ms": 601.96,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node7",
+        "node3",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.51,
+          "rtt_ms": 2.0,
+          "cpu_load": 46.16,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 76.24,
+          "rtt_ms": 20.01,
+          "cpu_load": 11.15,
+          "tq": 190
+        },
+        {
+          "node": "node7",
+          "qos_score": 71.18,
+          "rtt_ms": 18.23,
+          "cpu_load": 33.16,
+          "tq": 177
+        },
+        {
+          "node": "node3",
+          "qos_score": 69.24,
+          "rtt_ms": 28.1,
+          "cpu_load": 26.16,
+          "tq": 198
+        },
+        {
+          "node": "node6",
+          "qos_score": 55.19,
+          "rtt_ms": 43.48,
+          "cpu_load": 19.16,
+          "tq": 156
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T01",
+        "auction_id": "2d836f29c032439aa90482738ca406dc",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.58
+        },
+        "priority": "SOS",
+        "message_id": "e7b1560af5234337ab70d615f3d4c283",
+        "sent_at": 1796750564.8710003
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T02",
+      "auction_id": "3ca5dbed334043279eb64da565c172a5",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 90.51,
+      "consensus_ms": 351.25,
+      "e2e_latency_ms": 603.01,
+      "reachable_bidders": [
+        "node4",
+        "node9",
+        "node5"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 90.51,
+          "rtt_ms": 2.0,
+          "cpu_load": 41.16,
+          "tq": 255
+        },
+        {
+          "node": "node9",
+          "qos_score": 74.95,
+          "rtt_ms": 17.73,
+          "cpu_load": 13.15,
+          "tq": 173
+        },
+        {
+          "node": "node5",
+          "qos_score": 72.93,
+          "rtt_ms": 15.23,
+          "cpu_load": 9.15,
+          "tq": 141
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T02",
+        "auction_id": "3ca5dbed334043279eb64da565c172a5",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 251.1
+        },
+        "priority": "SOS",
+        "message_id": "a258390174ab41e98933ce92947638aa",
+        "sent_at": 1796750565.6808596
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T03",
+      "auction_id": "6f6baa98c38242bf80219e92de8a006b",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node1",
+      "assigned_node": "node2",
+      "winning_qos_score": 83.95,
+      "consensus_ms": 351.08,
+      "e2e_latency_ms": 621.26,
+      "reachable_bidders": [
+        "node2",
+        "node3",
+        "node6",
+        "node7",
+        "node1"
+      ],
+      "bids_detail": [
+        {
+          "node": "node2",
+          "qos_score": 83.95,
+          "rtt_ms": 17.97,
+          "cpu_load": 11.04,
+          "tq": 190
+        },
+        {
+          "node": "node3",
+          "qos_score": 71.92,
+          "rtt_ms": 31.53,
+          "cpu_load": 26.02,
+          "tq": 197
+        },
+        {
+          "node": "node6",
+          "qos_score": 70.59,
+          "rtt_ms": 48.04,
+          "cpu_load": 18.99,
+          "tq": 166
+        },
+        {
+          "node": "node7",
+          "qos_score": 67.66,
+          "rtt_ms": 18.92,
+          "cpu_load": 33.03,
+          "tq": 167
+        },
+        {
+          "node": "node1",
+          "qos_score": 65.81,
+          "rtt_ms": 2.0,
+          "cpu_load": 51.95,
+          "tq": 255
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T03",
+        "auction_id": "6f6baa98c38242bf80219e92de8a006b",
+        "executed_by": "node2",
+        "executor_ip": "10.10.0.2",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node1",
+          "exec_duration_ms": 250.48
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "df52d8ca5b974139988c5e24da94756d",
+        "sent_at": 1796750566.4965124
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T04",
+      "auction_id": "dfa68e44b1aa4a118bf38a0f8afa8b95",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 89.42,
+      "consensus_ms": 352.19,
+      "e2e_latency_ms": 603.77,
+      "reachable_bidders": [
+        "node4",
+        "node9",
+        "node5",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 89.42,
+          "rtt_ms": 2.0,
+          "cpu_load": 46.6,
+          "tq": 255
+        },
+        {
+          "node": "node9",
+          "qos_score": 74.51,
+          "rtt_ms": 18.93,
+          "cpu_load": 12.93,
+          "tq": 175
+        },
+        {
+          "node": "node5",
+          "qos_score": 59.98,
+          "rtt_ms": 16.59,
+          "cpu_load": 8.87,
+          "tq": 105
+        },
+        {
+          "node": "node8",
+          "qos_score": 53.67,
+          "rtt_ms": 42.72,
+          "cpu_load": 20.93,
+          "tq": 144
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T04",
+        "auction_id": "dfa68e44b1aa4a118bf38a0f8afa8b95",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 250.66
+        },
+        "priority": "SOS",
+        "message_id": "302ab8b124694e16b21e779ba90423c8",
+        "sent_at": 1796750567.3266366
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T05",
+      "auction_id": "d501162aafbc44bc870ad19eb8f90030",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.51,
+      "consensus_ms": 350.74,
+      "e2e_latency_ms": 602.12,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node7",
+        "node3",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.51,
+          "rtt_ms": 2.0,
+          "cpu_load": 46.16,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 75.52,
+          "rtt_ms": 19.52,
+          "cpu_load": 16.29,
+          "tq": 190
+        },
+        {
+          "node": "node7",
+          "qos_score": 69.97,
+          "rtt_ms": 17.91,
+          "cpu_load": 33.35,
+          "tq": 167
+        },
+        {
+          "node": "node3",
+          "qos_score": 67.62,
+          "rtt_ms": 30.39,
+          "cpu_load": 26.36,
+          "tq": 197
+        },
+        {
+          "node": "node6",
+          "qos_score": 52.48,
+          "rtt_ms": 49.88,
+          "cpu_load": 19.38,
+          "tq": 166
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T05",
+        "auction_id": "d501162aafbc44bc870ad19eb8f90030",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.75
+        },
+        "priority": "SOS",
+        "message_id": "c412244ca856429093aa1940643ec36a",
+        "sent_at": 1796750568.1356075
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T06",
+      "auction_id": "bd9042276c474755bec7497ae4ea29f3",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node4",
+      "assigned_node": "node5",
+      "winning_qos_score": 80.86,
+      "consensus_ms": 350.38,
+      "e2e_latency_ms": 616.38,
+      "reachable_bidders": [
+        "node5",
+        "node9",
+        "node4"
+      ],
+      "bids_detail": [
+        {
+          "node": "node5",
+          "qos_score": 80.86,
+          "rtt_ms": 17.6,
+          "cpu_load": 10.01,
+          "tq": 141
+        },
+        {
+          "node": "node9",
+          "qos_score": 80.22,
+          "rtt_ms": 21.74,
+          "cpu_load": 13.75,
+          "tq": 175
+        },
+        {
+          "node": "node4",
+          "qos_score": 64.96,
+          "rtt_ms": 2.0,
+          "cpu_load": 53.26,
+          "tq": 255
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T06",
+        "auction_id": "bd9042276c474755bec7497ae4ea29f3",
+        "executed_by": "node5",
+        "executor_ip": "10.10.0.5",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node4",
+          "exec_duration_ms": 250.63
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "81ca4ad1d40d4b538bfb670c3efac6dc",
+        "sent_at": 1796750568.9526067
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T07",
+      "auction_id": "56cee8f9dfa24e9e97d0723d375994c7",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 88.29,
+      "consensus_ms": 350.78,
+      "e2e_latency_ms": 602.24,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node3",
+        "node7",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 88.29,
+          "rtt_ms": 2.0,
+          "cpu_load": 52.23,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 76.5,
+          "rtt_ms": 19.5,
+          "cpu_load": 11.48,
+          "tq": 190
+        },
+        {
+          "node": "node3",
+          "qos_score": 71.1,
+          "rtt_ms": 24.83,
+          "cpu_load": 26.48,
+          "tq": 197
+        },
+        {
+          "node": "node7",
+          "qos_score": 70.14,
+          "rtt_ms": 19.78,
+          "cpu_load": 33.47,
+          "tq": 177
+        },
+        {
+          "node": "node6",
+          "qos_score": 51.91,
+          "rtt_ms": 50.77,
+          "cpu_load": 19.44,
+          "tq": 166
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T07",
+        "auction_id": "56cee8f9dfa24e9e97d0723d375994c7",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.64
+        },
+        "priority": "SOS",
+        "message_id": "f0e6291275df46f791b28ff81d1c3e76",
+        "sent_at": 1796750569.779828
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T08",
+      "auction_id": "5e7e60ced4494900a82c19fd06e27393",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 90.54,
+      "consensus_ms": 350.85,
+      "e2e_latency_ms": 602.16,
+      "reachable_bidders": [
+        "node4",
+        "node9",
+        "node5",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 90.54,
+          "rtt_ms": 2.0,
+          "cpu_load": 40.99,
+          "tq": 255
+        },
+        {
+          "node": "node9",
+          "qos_score": 72.93,
+          "rtt_ms": 21.63,
+          "cpu_load": 12.99,
+          "tq": 176
+        },
+        {
+          "node": "node5",
+          "qos_score": 70.28,
+          "rtt_ms": 17.91,
+          "cpu_load": 13.93,
+          "tq": 141
+        },
+        {
+          "node": "node8",
+          "qos_score": 54.0,
+          "rtt_ms": 42.14,
+          "cpu_load": 21.07,
+          "tq": 144
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T08",
+        "auction_id": "5e7e60ced4494900a82c19fd06e27393",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 250.48
+        },
+        "priority": "SOS",
+        "message_id": "c9fba755b839466fabdec8f64830ff82",
+        "sent_at": 1796750570.590873
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T09",
+      "auction_id": "c4695d5ab6cd4cfb8ce32a36e2c1060d",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node1",
+      "assigned_node": "node2",
+      "winning_qos_score": 84.67,
+      "consensus_ms": 350.57,
+      "e2e_latency_ms": 623.62,
+      "reachable_bidders": [
+        "node2",
+        "node3",
+        "node6",
+        "node7",
+        "node1"
+      ],
+      "bids_detail": [
+        {
+          "node": "node2",
+          "qos_score": 84.67,
+          "rtt_ms": 15.71,
+          "cpu_load": 10.66,
+          "tq": 190
+        },
+        {
+          "node": "node3",
+          "qos_score": 73.41,
+          "rtt_ms": 25.52,
+          "cpu_load": 25.66,
+          "tq": 197
+        },
+        {
+          "node": "node6",
+          "qos_score": 71.55,
+          "rtt_ms": 44.03,
+          "cpu_load": 18.68,
+          "tq": 165
+        },
+        {
+          "node": "node7",
+          "qos_score": 68.74,
+          "rtt_ms": 18.64,
+          "cpu_load": 32.66,
+          "tq": 177
+        },
+        {
+          "node": "node1",
+          "qos_score": 62.37,
+          "rtt_ms": 2.0,
+          "cpu_load": 57.25,
+          "tq": 255
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T09",
+        "auction_id": "c4695d5ab6cd4cfb8ce32a36e2c1060d",
+        "executed_by": "node2",
+        "executor_ip": "10.10.0.2",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node1",
+          "exec_duration_ms": 250.97
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "30a9ae6a34394ce4a42d3783ebf6bcfb",
+        "sent_at": 1796750571.4119651
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T10",
+      "auction_id": "ab95640e4d24467cae1fd399b930f6e6",
+      "priority": "SOS",
+      "coordinator": "node4",
+      "assigned_node": "node4",
+      "winning_qos_score": 89.47,
+      "consensus_ms": 350.81,
+      "e2e_latency_ms": 602.51,
+      "reachable_bidders": [
+        "node4",
+        "node9",
+        "node5",
+        "node8"
+      ],
+      "bids_detail": [
+        {
+          "node": "node4",
+          "qos_score": 89.47,
+          "rtt_ms": 2.0,
+          "cpu_load": 46.35,
+          "tq": 255
+        },
+        {
+          "node": "node9",
+          "qos_score": 74.75,
+          "rtt_ms": 19.08,
+          "cpu_load": 12.6,
+          "tq": 177
+        },
+        {
+          "node": "node5",
+          "qos_score": 69.88,
+          "rtt_ms": 20.24,
+          "cpu_load": 8.6,
+          "tq": 141
+        },
+        {
+          "node": "node8",
+          "qos_score": 54.91,
+          "rtt_ms": 40.83,
+          "cpu_load": 20.66,
+          "tq": 144
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T10",
+        "auction_id": "ab95640e4d24467cae1fd399b930f6e6",
+        "executed_by": "node4",
+        "executor_ip": "10.10.0.4",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node4",
+          "exec_duration_ms": 250.76
+        },
+        "priority": "SOS",
+        "message_id": "59faa73efe244396a5420ec3149cc6e8",
+        "sent_at": 1796750572.229106
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T11",
+      "auction_id": "b121b71f9c344e6e90eedb1d178f4df4",
+      "priority": "SOS",
+      "coordinator": "node1",
+      "assigned_node": "node1",
+      "winning_qos_score": 89.59,
+      "consensus_ms": 351.46,
+      "e2e_latency_ms": 603.02,
+      "reachable_bidders": [
+        "node1",
+        "node2",
+        "node7",
+        "node3",
+        "node6"
+      ],
+      "bids_detail": [
+        {
+          "node": "node1",
+          "qos_score": 89.59,
+          "rtt_ms": 2.0,
+          "cpu_load": 45.73,
+          "tq": 255
+        },
+        {
+          "node": "node2",
+          "qos_score": 76.14,
+          "rtt_ms": 18.69,
+          "cpu_load": 15.82,
+          "tq": 190
+        },
+        {
+          "node": "node7",
+          "qos_score": 69.83,
+          "rtt_ms": 20.28,
+          "cpu_load": 32.73,
+          "tq": 176
+        },
+        {
+          "node": "node3",
+          "qos_score": 66.01,
+          "rtt_ms": 33.37,
+          "cpu_load": 25.73,
+          "tq": 198
+        },
+        {
+          "node": "node6",
+          "qos_score": 55.1,
+          "rtt_ms": 43.53,
+          "cpu_load": 18.73,
+          "tq": 155
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T11",
+        "auction_id": "b121b71f9c344e6e90eedb1d178f4df4",
+        "executed_by": "node1",
+        "executor_ip": "10.10.0.1",
+        "coordinator_id": "node1",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "SOS event near node1",
+          "exec_duration_ms": 250.83
+        },
+        "priority": "SOS",
+        "message_id": "0dd7e6d88a544593ae968e3a50661dfd",
+        "sent_at": 1796750573.0385802
+      },
+      "success": true
+    },
+    {
+      "task_id": "63d2f517fa68-P-T12",
+      "auction_id": "7cbd7dc1fdee49dea48104fe21d96fb0",
+      "priority": "STATUS_UPDATE",
+      "coordinator": "node4",
+      "assigned_node": "node5",
+      "winning_qos_score": 82.93,
+      "consensus_ms": 351.3,
+      "e2e_latency_ms": 622.45,
+      "reachable_bidders": [
+        "node5",
+        "node9",
+        "node8",
+        "node4"
+      ],
+      "bids_detail": [
+        {
+          "node": "node5",
+          "qos_score": 82.93,
+          "rtt_ms": 17.08,
+          "cpu_load": 8.68,
+          "tq": 155
+        },
+        {
+          "node": "node9",
+          "qos_score": 81.74,
+          "rtt_ms": 18.56,
+          "cpu_load": 12.68,
+          "tq": 177
+        },
+        {
+          "node": "node8",
+          "qos_score": 68.92,
+          "rtt_ms": 42.76,
+          "cpu_load": 20.61,
+          "tq": 144
+        },
+        {
+          "node": "node4",
+          "qos_score": 65.64,
+          "rtt_ms": 2.0,
+          "cpu_load": 52.21,
+          "tq": 255
+        }
+      ],
+      "execution": {
+        "type": "RESULT",
+        "task_id": "63d2f517fa68-P-T12",
+        "auction_id": "7cbd7dc1fdee49dea48104fe21d96fb0",
+        "executed_by": "node5",
+        "executor_ip": "10.10.0.5",
+        "coordinator_id": "node4",
+        "output": {
+          "status": "COMPLETED",
+          "processed_payload": "STATUS_UPDATE event near node4",
+          "exec_duration_ms": 251.57
+        },
+        "priority": "STATUS_UPDATE",
+        "message_id": "d1b7cfddab9744ec9f137dacff8712b2",
+        "sent_at": 1796750573.8613057
+      },
+      "success": true
+    }
+  ]
+}
